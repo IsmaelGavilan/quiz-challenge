@@ -1,0 +1,16 @@
+[Unit]
+Description=Quiz Challenge API
+After=network.target postgresql.service
+
+[Service]
+Type=simple
+User=quizapp
+Group=quizapp
+WorkingDirectory=/opt/quiz-challenge/server
+EnvironmentFile=/opt/quiz-challenge/server/.env
+ExecStart=/usr/bin/npm start
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,38 @@
+{
+  "name": "quiz-challenge",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:server": "npm run dev --prefix server",
+    "build": "tsc --noEmit && vite build",
+    "build:server": "npm run build --prefix server",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:server": "npm test --prefix server",
+    "test:e2e": "playwright test",
+    "test:watch": "vitest",
+    "db:up": "docker compose up -d",
+    "db:migrate": "npm run migrate --prefix server",
+    "db:seed": "npm run seed --prefix server"
+  },
+  "dependencies": {
+    "lucide-react": "^1.63.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.5",
+    "socket.io-client": "^4.8.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.64.1",
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.5",
+    "vitest": "^5.0.5"
+  }
+}

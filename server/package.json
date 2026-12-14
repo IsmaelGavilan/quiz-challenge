@@ -1,0 +1,41 @@
+{
+  "name": "quiz-challenge-server",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/app/server.ts",
+    "start": "tsx src/app/server.ts",
+    "build": "tsc --noEmit",
+    "test": "vitest run",
+    "migrate": "prisma migrate deploy",
+    "migrate:dev": "prisma migrate dev",
+    "seed": "tsx prisma/seed.ts",
+    "event:status": "tsx src/scripts/setEventStatus.ts",
+    "admin:init": "tsx src/scripts/initAdmin.ts",
+    "ranking:sim": "tsx src/scripts/simulateRanking.ts"
+  },
+  "prisma": {
+    "seed": "tsx prisma/seed.ts"
+  },
+  "dependencies": {
+    "@fastify/cookie": "^11.0.2",
+    "@fastify/cors": "^11.0.1",
+    "@node-rs/argon2": "^2.2.2",
+    "@prisma/client": "^6.16.2",
+    "dotenv": "^17.2.3",
+    "fastify": "^5.6.1",
+    "socket.io": "^4.8.1",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^24.7.0",
+    "@types/pg": "^8.15.5",
+    "pg": "^8.16.3",
+    "prisma": "^6.16.2",
+    "socket.io-client": "^4.8.1",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
+  }
+}

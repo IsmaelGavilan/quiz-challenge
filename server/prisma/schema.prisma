@@ -1,0 +1,447 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum EventStatus {
+  DRAFT
+  REGISTRATION_OPEN
+  QUALIFYING_ACTIVE
+  QUALIFYING_CLOSED
+  FINAL_ACTIVE
+  COMPLETED
+}
+
+enum QuestionStatus {
+  draft
+  published
+  archived
+}
+
+enum QuestionPhase {
+  qualifying
+  final
+}
+
+enum Difficulty {
+  easy
+  medium
+  hard
+}
+
+enum Language {
+  es
+  ca
+  en
+}
+
+enum SessionStatus {
+  REGISTERED
+  IN_PROGRESS
+  COMPLETED
+}
+
+enum RateLimitKind {
+  register
+  recover
+  adminLogin
+}
+
+enum AdminRole {
+  SUPER_ADMIN
+  ADMIN
+}
+
+enum FinalStatus {
+  NOT_READY
+  READY
+  WAITING
+  COUNTDOWN
+  QUESTION_ACTIVE
+  QUESTION_CLOSED
+  BETWEEN_QUESTIONS
+  COMPLETED
+}
+
+model Event {
+  id                    String           @id
+  name                  String
+  description           String           @default("")
+  status                EventStatus
+  numberOfQuestions     Int
+  numberOfFinalQuestions Int             @default(10)
+  numberOfFinalists     Int
+  languages             String           @default("es,ca,en")
+  createdAt             DateTime         @default(now())
+  updatedAt             DateTime         @updatedAt
+  departments           Department[]
+  participants          Participant[]
+  questions             Question[]
+  sessions              GameSession[]
+  categories            Category[]
+  finalSelections       FinalSelection[]
+  finalRound            FinalRound?
+}
+
+model Department {
+  id           String        @id @default(cuid())
+  eventId      String
+  slug         String
+  name         String
+  isActive     Boolean       @default(true)
+  event        Event         @relation(fields: [eventId], references: [id])
+  participants Participant[]
+
+  @@unique([eventId, slug])
+  @@unique([eventId, name])
+  @@index([eventId, isActive])
+}
+
+model Participant {
+  id                 String           @id @default(cuid())
+  eventId            String
+  nickname           String
+  nicknameNormalized String
+  departmentId       String
+  language           Language
+  email              String?
+  emailNormalized    String?
+  recoveryCodeHash   String           @unique
+  createdAt          DateTime         @default(now())
+  updatedAt          DateTime         @updatedAt
+  event              Event            @relation(fields: [eventId], references: [id])
+  department         Department       @relation(fields: [departmentId], references: [id])
+  session            GameSession?
+  browserSessions    BrowserSession[]
+  finalEntries       FinalParticipant[]
+  finalAnswers       FinalAnswer[]
+  finalResults       FinalResult[]
+
+  @@unique([eventId, nicknameNormalized])
+  @@unique([eventId, emailNormalized])
+  @@index([eventId])
+}
+
+model Category {
+  id               String     @id @default(cuid())
+  eventId          String
+  name             String
+  slug             String
+  isActive         Boolean    @default(true)
+  isQualifyingPool Boolean    @default(false)
+  createdAt        DateTime   @default(now())
+  updatedAt        DateTime   @updatedAt
+  event            Event      @relation(fields: [eventId], references: [id])
+  questions        Question[]
+
+  @@unique([eventId, slug])
+  @@index([eventId, isActive])
+}
+
+model Question {
+  id              String                @id
+  eventId         String
+  categoryId      String
+  /// Nombre de la categoría en el momento de guardar. Las partidas copian este texto al empezar.
+  category        String
+  difficulty      Difficulty
+  status          QuestionStatus
+  phase           QuestionPhase
+  correctOptionId String
+  createdAt       DateTime              @default(now())
+  updatedAt       DateTime              @updatedAt
+  event           Event                 @relation(fields: [eventId], references: [id])
+  categoryRef     Category              @relation(fields: [categoryId], references: [id])
+  translations    QuestionTranslation[]
+  sessionLinks    SessionQuestion[]
+  answers         PlayerAnswer[]
+  finalSelections FinalSelection[]
+  finalSnapshots  FinalQuestion[]
+
+  @@index([eventId, status, phase])
+  @@index([eventId, categoryId])
+  @@index([eventId, updatedAt])
+}
+
+model FinalSelection {
+  eventId    String
+  questionId String
+  position   Int
+  event      Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  question   Question @relation(fields: [questionId], references: [id])
+
+  @@id([eventId, questionId])
+  @@unique([eventId, position])
+}
+
+model QuestionTranslation {
+  questionId String
+  language   Language
+  text       String
+  optionA    String
+  optionB    String
+  optionC    String
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@id([questionId, language])
+}
+
+model GameSession {
+  id                   String            @id @default(cuid())
+  eventId              String
+  participantId        String            @unique
+  status               SessionStatus
+  startedAt            DateTime?
+  finishedAt           DateTime?
+  currentQuestionIndex Int               @default(0)
+  createdAt            DateTime          @default(now())
+  updatedAt            DateTime          @updatedAt
+  event                Event             @relation(fields: [eventId], references: [id])
+  participant          Participant       @relation(fields: [participantId], references: [id], onDelete: Cascade)
+  questions            SessionQuestion[]
+  answers              PlayerAnswer[]
+  result               GameResult?
+
+  @@index([eventId, status])
+}
+
+/// Pregunta asignada a una partida. El enunciado, las opciones y la respuesta correcta
+/// se copian al pulsar Empezar y no vuelven a leerse del banco.
+model SessionQuestion {
+  sessionId        String
+  questionId       String
+  position         Int
+  optionOrder      String
+  /// Copia del identificador de la opción correcta en el momento de empezar.
+  correctOptionId  String
+  /// Copia de la categoría en el momento de empezar.
+  category         String
+  session          GameSession                   @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  question         Question                      @relation(fields: [questionId], references: [id])
+  translations     SessionQuestionTranslation[]
+
+  @@id([sessionId, position])
+  @@unique([sessionId, questionId])
+}
+
+/// Enunciado y tres opciones congelados por idioma.
+model SessionQuestionTranslation {
+  sessionId       String
+  position        Int
+  language        Language
+  text            String
+  optionA         String
+  optionB         String
+  optionC         String
+  sessionQuestion SessionQuestion @relation(fields: [sessionId, position], references: [sessionId, position], onDelete: Cascade)
+
+  @@id([sessionId, position, language])
+}
+
+model PlayerAnswer {
+  id               String      @id @default(cuid())
+  sessionId        String
+  questionId       String
+  selectedOptionId String
+  isCorrect        Boolean
+  answeredAt       DateTime
+  session          GameSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  question         Question    @relation(fields: [questionId], references: [id])
+
+  @@unique([sessionId, questionId])
+}
+
+model GameResult {
+  sessionId        String      @id
+  correctAnswers   Int
+  incorrectAnswers Int
+  durationMs       Int
+  completedAt      DateTime
+  session          GameSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+}
+
+model BrowserSession {
+  id            String      @id @default(cuid())
+  participantId String
+  tokenHash     String      @unique
+  expiresAt     DateTime
+  createdAt     DateTime    @default(now())
+  participant   Participant @relation(fields: [participantId], references: [id], onDelete: Cascade)
+
+  @@index([participantId])
+}
+
+model RateLimitEvent {
+  id        String        @id @default(cuid())
+  kind      RateLimitKind
+  ip        String
+  /// HMAC del código intentado. Solo en fallos de recuperación. Nunca el código en claro.
+  codeHash  String?
+  createdAt DateTime      @default(now())
+
+  @@index([kind, ip, createdAt])
+  @@index([kind, codeHash, createdAt])
+}
+
+/// Cuenta del panel. No es un participante. mfaEnabled queda reservado para un segundo factor futuro.
+model AdminUser {
+  id                   String            @id @default(cuid())
+  username             String
+  usernameNormalized   String            @unique
+  passwordHash         String
+  role                 AdminRole
+  isActive             Boolean           @default(true)
+  mfaEnabled           Boolean           @default(false)
+  createdAt            DateTime          @default(now())
+  updatedAt            DateTime          @updatedAt
+  lastLoginAt          DateTime?
+  sessions             AdminSession[]
+  invitations          AdminInvitation[]
+  auditLogs            AdminAuditLog[]
+}
+
+model AdminSession {
+  id                 String    @id @default(cuid())
+  adminUserId        String
+  tokenHash          String    @unique
+  createdAt          DateTime  @default(now())
+  lastSeenAt         DateTime  @default(now())
+  absoluteExpiresAt  DateTime
+  idleExpiresAt      DateTime
+  revokedAt          DateTime?
+  adminUser          AdminUser @relation(fields: [adminUserId], references: [id], onDelete: Cascade)
+
+  @@index([adminUserId])
+}
+
+model AdminInvitation {
+  id          String    @id @default(cuid())
+  adminUserId String
+  tokenHash   String    @unique
+  expiresAt   DateTime
+  usedAt      DateTime?
+  createdAt   DateTime  @default(now())
+  adminUser   AdminUser @relation(fields: [adminUserId], references: [id], onDelete: Cascade)
+
+  @@index([adminUserId])
+}
+
+/// Una sola gran final por evento. El estado oficial vive aquí, no en memoria.
+model FinalRound {
+  id                       String             @id @default(cuid())
+  eventId                  String             @unique
+  status                   FinalStatus        @default(NOT_READY)
+  configuredQuestionTimeMs Int                @default(30000)
+  currentQuestionIndex     Int                @default(-1)
+  version                  Int                @default(0)
+  countdownStartsAt        DateTime?
+  countdownEndsAt          DateTime?
+  startedAt                DateTime?
+  finishedAt               DateTime?
+  preparedAt               DateTime?
+  createdAt                DateTime           @default(now())
+  updatedAt                DateTime           @updatedAt
+  event                    Event              @relation(fields: [eventId], references: [id])
+  participants             FinalParticipant[]
+  questions                FinalQuestion[]
+  results                  FinalResult[]
+
+  @@index([status])
+}
+
+model FinalParticipant {
+  id            String      @id @default(cuid())
+  finalRoundId  String
+  participantId String
+  qualifyingRank Int
+  confirmedAt   DateTime
+  finalRound    FinalRound  @relation(fields: [finalRoundId], references: [id], onDelete: Cascade)
+  participant   Participant @relation(fields: [participantId], references: [id], onDelete: Cascade)
+
+  @@unique([finalRoundId, participantId])
+  @@index([participantId])
+}
+
+/// Copia congelada de una pregunta de la final. No vuelve a leer el banco.
+model FinalQuestion {
+  id                 String                     @id @default(cuid())
+  finalRoundId       String
+  originalQuestionId String
+  position           Int
+  correctOptionId    String
+  category           String
+  openedAt           DateTime?
+  closesAt           DateTime?
+  closedAt           DateTime?
+  finalRound         FinalRound                 @relation(fields: [finalRoundId], references: [id], onDelete: Cascade)
+  question           Question                   @relation(fields: [originalQuestionId], references: [id])
+  translations       FinalQuestionTranslation[]
+  answers            FinalAnswer[]
+
+  @@unique([finalRoundId, position])
+  @@unique([finalRoundId, originalQuestionId])
+}
+
+model FinalQuestionTranslation {
+  finalQuestionId String
+  language        Language
+  text            String
+  optionA         String
+  optionB         String
+  optionC         String
+  finalQuestion   FinalQuestion @relation(fields: [finalQuestionId], references: [id], onDelete: Cascade)
+
+  @@id([finalQuestionId, language])
+}
+
+model FinalAnswer {
+  id               String        @id @default(cuid())
+  finalQuestionId  String
+  participantId    String
+  selectedOptionId String?
+  isCorrect        Boolean
+  responseTimeMs   Int
+  answeredAt       DateTime?
+  finalQuestion    FinalQuestion @relation(fields: [finalQuestionId], references: [id], onDelete: Cascade)
+  participant      Participant   @relation(fields: [participantId], references: [id], onDelete: Cascade)
+
+  @@unique([finalQuestionId, participantId])
+  @@index([participantId])
+}
+
+model FinalResult {
+  id                   String      @id @default(cuid())
+  finalRoundId         String
+  participantId        String
+  correctAnswers       Int
+  totalResponseTimeMs  Int
+  position             Int
+  sortIndex            Int
+  completedAt          DateTime
+  finalRound           FinalRound  @relation(fields: [finalRoundId], references: [id], onDelete: Cascade)
+  participant          Participant @relation(fields: [participantId], references: [id], onDelete: Cascade)
+
+  @@unique([finalRoundId, participantId])
+  @@unique([finalRoundId, sortIndex])
+  @@index([finalRoundId, position])
+}
+
+model AdminAuditLog {
+  id          String     @id @default(cuid())
+  adminUserId String?
+  eventId     String?
+  action      String
+  entityType  String
+  entityId    String?
+  ip          String?
+  metadata    Json?
+  createdAt   DateTime   @default(now())
+  adminUser   AdminUser? @relation(fields: [adminUserId], references: [id])
+
+  @@index([createdAt])
+  @@index([adminUserId])
+}

@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: quiz
+      POSTGRES_PASSWORD: quiz
+      POSTGRES_DB: quiz_challenge
+    ports:
+      - "5432:5432"
+    volumes:
+      - quiz_pg_data:/var/lib/postgresql/data
+      - ./docker/init-test-db.sql:/docker-entrypoint-initdb.d/init-test-db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U quiz -d quiz_challenge"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  quiz_pg_data:

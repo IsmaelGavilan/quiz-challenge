@@ -1,0 +1,1 @@
+ALTER TABLE "Category" ADD COLUMN "isQualifyingPool" BOOLEAN NOT NULL DEFAULT false;

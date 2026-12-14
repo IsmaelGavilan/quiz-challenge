@@ -1,0 +1,14 @@
+node_modules
+dist
+.vite
+coverage
+*.local
+.DS_Store
+Thumbs.db
+.env
+server/.env
+server/dist
+test-results
+playwright-report
+blob-report
+e2e/.runtime-admin.json

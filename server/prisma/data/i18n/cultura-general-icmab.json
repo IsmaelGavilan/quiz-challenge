@@ -1,0 +1,128 @@
+[
+  {
+    "ca": {
+      "t": "Si sonés l'alarma d'incendis a l'ICMAB, saps com hauries de procedir?",
+      "a": "Sortir tranquil·lament per les sortides d'emergència senyalitzades fins al punt de trobada",
+      "b": "Recollir les meves coses i sortir corrents de l'edifici",
+      "c": "Obrir les finestres i cridar: Foc!"
+    },
+    "en": {
+      "t": "If the fire alarm went off at ICMAB, would you know what to do?",
+      "a": "Leave calmly through the marked emergency exits and go to the meeting point",
+      "b": "Pick up my things and run out of the building",
+      "c": "Open the windows and shout: Fire!"
+    }
+  },
+  {
+    "ca": {
+      "t": "Saps en quin any es va inaugurar l'actual centre de l'ICMAB?",
+      "a": "2020",
+      "b": "1991",
+      "c": "1986"
+    },
+    "en": {
+      "t": "Do you know in which year the current ICMAB centre was inaugurated?",
+      "a": "2020",
+      "b": "1991",
+      "c": "1986"
+    }
+  },
+  {
+    "ca": {
+      "t": "En quin any es va fundar l'ICMAB?",
+      "a": "1974",
+      "b": "1991",
+      "c": "1986"
+    },
+    "en": {
+      "t": "In which year was ICMAB founded?",
+      "a": "1974",
+      "b": "1991",
+      "c": "1986"
+    }
+  },
+  {
+    "ca": {
+      "t": "Saps dir, aproximadament, quants treballadors formen el centre actualment?",
+      "a": "300",
+      "b": "365",
+      "c": "400"
+    },
+    "en": {
+      "t": "Could you say, approximately, how many people work at the centre today?",
+      "a": "300",
+      "b": "365",
+      "c": "400"
+    }
+  },
+  {
+    "ca": {
+      "t": "Quin arbre apareix al logotip del CSIC?",
+      "a": "Roure",
+      "b": "Magraner",
+      "c": "Salze"
+    },
+    "en": {
+      "t": "Which tree is shown in the CSIC logo?",
+      "a": "Oak",
+      "b": "Pomegranate",
+      "c": "Willow"
+    }
+  },
+  {
+    "es": {
+      "t": "¿En qué año se creó la primera Comisión de Igualdad del ICMAB?",
+      "a": "2016",
+      "b": "2020",
+      "c": "2018"
+    },
+    "en": {
+      "t": "In which year was ICMAB's first Equality Committee created?",
+      "a": "2016",
+      "b": "2020",
+      "c": "2018"
+    }
+  },
+  {
+    "es": {
+      "t": "¿Cuántas nacionalidades diferentes conviven actualmente en el ICMAB?",
+      "a": "47",
+      "b": "20",
+      "c": "15"
+    },
+    "en": {
+      "t": "How many different nationalities currently work together at ICMAB?",
+      "a": "47",
+      "b": "20",
+      "c": "15"
+    }
+  },
+  {
+    "es": {
+      "t": "¿Qué colectivo profesional del ICMAB tiene el porcentaje más alto de mujeres?",
+      "a": "Administración",
+      "b": "Investigadores principales",
+      "c": "Investigadores predoctorales"
+    },
+    "en": {
+      "t": "Which professional group at ICMAB has the highest percentage of women?",
+      "a": "Administration",
+      "b": "Principal investigators",
+      "c": "Predoctoral researchers"
+    }
+  },
+  {
+    "ca": {
+      "t": "Quants centres té el CSIC?",
+      "a": "121",
+      "b": "119",
+      "c": "84"
+    },
+    "en": {
+      "t": "How many CSIC centres are there?",
+      "a": "121",
+      "b": "119",
+      "c": "84"
+    }
+  }
+]

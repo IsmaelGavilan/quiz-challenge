@@ -1,0 +1,1850 @@
+[
+  {
+    "slug": "cultura-general-icmab",
+    "n": 1,
+    "lang": "es",
+    "correct": "a",
+    "text": "En el caso de que sonara la alarma de incendios en el ICMAB ¿Sabes cómo tendrías que proceder?",
+    "options": [
+      "Salir tranquilamente utilizando las salidas de emergencias señalizadas hasta el punto de encuentro",
+      "Recoger mis cosas y salir corriendo del edificio",
+      "Abrir las ventanas y gritar: ¡Fuego!!"
+    ]
+  },
+  {
+    "slug": "cultura-general-icmab",
+    "n": 2,
+    "lang": "es",
+    "correct": "b",
+    "text": "¿Sabrías en qué año se inauguró el actual centro del ICMAB?",
+    "options": [
+      "2020",
+      "1991",
+      "1986"
+    ]
+  },
+  {
+    "slug": "cultura-general-icmab",
+    "n": 3,
+    "lang": "es",
+    "correct": "c",
+    "text": "¿En qué año se fundó el ICMAB?",
+    "options": [
+      "1974",
+      "1991",
+      "1986"
+    ]
+  },
+  {
+    "slug": "cultura-general-icmab",
+    "n": 4,
+    "lang": "es",
+    "correct": "b",
+    "text": "Sabrías decir aproximadamente cuántos trabajadores componen el centro actualmente?",
+    "options": [
+      "300",
+      "365",
+      "400"
+    ]
+  },
+  {
+    "slug": "cultura-general-icmab",
+    "n": 5,
+    "lang": "es",
+    "correct": "b",
+    "text": "¿Qué árbol está representado en el logo del CSIC?",
+    "options": [
+      "Roble",
+      "Granado",
+      "Sauce"
+    ]
+  },
+  {
+    "slug": "cultura-general-icmab",
+    "n": 6,
+    "lang": "ca",
+    "correct": "a",
+    "text": "En quin any es va crear la primera Comissió d'Igualtat de l'ICMAB?",
+    "options": [
+      "2016",
+      "2020",
+      "2018"
+    ]
+  },
+  {
+    "slug": "cultura-general-icmab",
+    "n": 7,
+    "lang": "ca",
+    "correct": "a",
+    "text": "Quantes nacionalitats diferents conviuen actualment a l'ICMAB?",
+    "options": [
+      "47",
+      "20",
+      "15"
+    ]
+  },
+  {
+    "slug": "cultura-general-icmab",
+    "n": 8,
+    "lang": "ca",
+    "correct": "a",
+    "text": "Quin col·lectiu professional de l'ICMAB té el percentatge més alt de dones?",
+    "options": [
+      "Administració",
+      "Investigadors Principals",
+      "Investigadors Predoctorals"
+    ]
+  },
+  {
+    "slug": "cultura-general-icmab",
+    "n": 9,
+    "lang": "es",
+    "correct": "a",
+    "text": "¿Cuántos centros del CSIC hay?",
+    "options": [
+      "121",
+      "119",
+      "84"
+    ]
+  },
+  {
+    "slug": "servicios-generales",
+    "n": 1,
+    "lang": "es",
+    "correct": "c",
+    "text": "¿Qué hay que hacer para comprar un equipo de investigación de más de 50.000€?",
+    "options": [
+      "Un contrato menor.",
+      "Negociar con la empresa y comprarlo directamente.",
+      "Una licitación"
+    ]
+  },
+  {
+    "slug": "servicios-generales",
+    "n": 2,
+    "lang": "es",
+    "correct": "b",
+    "text": "¿Quién es el responsable de la preparación de la documentación relativa a las licitaciones?",
+    "options": [
+      "Joan Ricard Ibáñez.",
+      "Jose Calvo.",
+      "El investigador responsable."
+    ]
+  },
+  {
+    "slug": "servicios-generales",
+    "n": 3,
+    "lang": "es",
+    "correct": "c",
+    "text": "De las siguientes 3 opciones, elige la duración de un procedimiento de licitación que más se aproxima a la realidad.",
+    "options": [
+      "Una semana.",
+      "Un trimestre.",
+      "Un año"
+    ]
+  },
+  {
+    "slug": "servicios-generales",
+    "n": 4,
+    "lang": "es",
+    "correct": "a",
+    "text": "¿Cuál de las tres opciones siguientes es la más adecuada para afrontar la compra de mobiliario de oficina o de laboratorio?",
+    "options": [
+      "Hablar con Jose Calvo.",
+      "Hablar con Oriol Sabater.",
+      "Tratarlo en el claustro."
+    ]
+  },
+  {
+    "slug": "servicios-generales",
+    "n": 5,
+    "lang": "es",
+    "correct": "a",
+    "text": "¿Quién se encarga de vaciar por completo las mesas de oficina cuando una persona acaba su contrato y marcha?",
+    "options": [
+      "La persona que acaba su contrato.",
+      "El IP responsable.",
+      "El personal de los servicios de limpieza."
+    ]
+  },
+  {
+    "slug": "servicios-generales",
+    "n": 6,
+    "lang": "es",
+    "correct": "c",
+    "text": "En el caso de que el enchufe de la regleta de la oficina se estropee, ¿cómo debo actuar?",
+    "options": [
+      "Cambio la regleta yo mismo",
+      "Aviso al servicio de IT",
+      "Aviso al servicio de mantenimiento"
+    ]
+  },
+  {
+    "slug": "servicios-generales",
+    "n": 7,
+    "lang": "es",
+    "correct": "a",
+    "text": "Si en la oficina hay un radiador o aparato de aire acondicionado, ¿puedo cambiar directamente el selector de invierno o verano?",
+    "options": [
+      "No, nunca. Esto lo hace el personal de mantenimiento",
+      "Sí, por supuesto",
+      "Sí, si no me ven hacerlo"
+    ]
+  },
+  {
+    "slug": "servicios-generales",
+    "n": 8,
+    "lang": "es",
+    "correct": "c",
+    "text": "¿Cómo debo proceder si necesito contactar con el personal de mantenimiento?",
+    "options": [
+      "Buscar por el centro a Oriol Sabater",
+      "Abordar a cualquier persona de mantenimiento que vea por los pasillos – Pepe, Axel, Oriol o José",
+      "Abrir un ticket a través de la intranet del ICMAB o enviar un email al email general de mantenimiento"
+    ]
+  },
+  {
+    "slug": "servicios-generales",
+    "n": 9,
+    "lang": "es",
+    "correct": "a",
+    "text": "¿Sabrías en qué planta se encuentra el taller de mantenimiento?",
+    "options": [
+      "En la planta 0",
+      "En la planta 1",
+      "En la 4ª planta"
+    ]
+  },
+  {
+    "slug": "servicios-generales",
+    "n": 10,
+    "lang": "es",
+    "correct": "b",
+    "text": "¿Cuál es el procedimiento correcto para solicitar la instalación de un software corporativo estándar (ej. Office, software científico)?",
+    "options": [
+      "Descargar el instalador desde cualquier web y ejecutarlo como administrador",
+      "Acceder a Inicio > Peticiones TIC > Software Corporativo en la intranet del CSIC, rellenar el formulario y esperar el correo con el instalador",
+      "Abrir un ticket en el sistema de soporte cada vez que quieras instalar cualquier programa"
+    ]
+  },
+  {
+    "slug": "servicios-generales",
+    "n": 11,
+    "lang": "es",
+    "correct": "b",
+    "text": "Si necesitas instalar un programa específico que no aparece en la lista de \"Software Corporativo\" de la intranet, ¿qué debes hacer?",
+    "options": [
+      "Instalarlo manualmente si tienes permisos de administrador, ya que todos los usuarios los tienen",
+      "Abrir un ticket en la aplicación web de soporte para preguntar si es posible instalarlo",
+      "Preguntar a tu compañero de trabajo que lo tenga instalado y copiar la carpeta"
+    ]
+  },
+  {
+    "slug": "servicios-generales",
+    "n": 12,
+    "lang": "es",
+    "correct": "a",
+    "text": "Para instalar Office 2019, además de hacer la solicitud en la intranet, ¿qué paso previo crítico se menciona en la documentación?",
+    "options": [
+      "Desinstalar todas las versiones previas de Office del equipo",
+      "Formatear el disco duro del ordenador",
+      "Apagar el ordenador durante 24 horas antes de instalar"
+    ]
+  },
+  {
+    "slug": "servicios-generales",
+    "n": 13,
+    "lang": "es",
+    "correct": "b",
+    "text": "Durante la instalación de Office 2019, ¿qué comando se debe ejecutar en la consola de comandos (cmd) una vez descomprimido el archivo?",
+    "options": [
+      "install.exe /quiet",
+      "setup /configure configuration.xml",
+      "office2019 /install /acceptLicense"
+    ]
+  },
+  {
+    "slug": "servicios-generales",
+    "n": 14,
+    "lang": "es",
+    "correct": "b",
+    "text": "¿Qué función principal cumple la cuenta del dominio (domain account)?",
+    "options": [
+      "Permite solicitar vacaciones y ver la nómina",
+      "Permite iniciar sesión en el ordenador, acceder al correo ICMAB, intranet ICMAB y unidades de red (HOME)",
+      "Únicamente sirve para acceder a la red Wi-Fi Eduroam"
+    ]
+  },
+  {
+    "slug": "servicios-generales",
+    "n": 15,
+    "lang": "es",
+    "correct": "b",
+    "text": "Si tienes registradas tus huellas dactilares, ¿qué aplicación web se habilita para tu cuenta de dominio?",
+    "options": [
+      "La aplicación de compras",
+      "La aplicación Presencia (para ver fichajes y solicitar permisos)",
+      "El sistema de gestión de tickets"
+    ]
+  },
+  {
+    "slug": "servicios-generales",
+    "n": 16,
+    "lang": "es",
+    "correct": "a",
+    "text": "¿Cuál es el atajo de teclado indicado para cambiar la contraseña de tu cuenta de dominio?",
+    "options": [
+      "CTRL + ALT + SUPR",
+      "Win + L",
+      "CTRL + SHIFT + ESC"
+    ]
+  },
+  {
+    "slug": "servicios-generales",
+    "n": 17,
+    "lang": "es",
+    "correct": "b",
+    "text": "Si cambias la contraseña de tu cuenta de intranet (a través de ICMAB Compresv2 > Password Management), ¿qué sucede con las contraseñas de otros servicios?",
+    "options": [
+      "Se actualizan todas automáticamente (correo, VPN, dominio)",
+      "Solo cambia la contraseña de la Intranet ICMAB; las de correo, VPN y dominio NO se actualizan",
+      "Se bloquea el acceso a todo el sistema hasta que se confirme con soporte"
+    ]
+  },
+  {
+    "slug": "servicios-generales",
+    "n": 18,
+    "lang": "es",
+    "correct": "b",
+    "text": "¿Qué aplicación debe instalarse en un ordenador personal (no de ICMAB) para conectarse a la red del ICMAB mediante VPN?",
+    "options": [
+      "Citrix Client",
+      "FortiClient (versión limitada gratuita)",
+      "PuTTY"
+    ]
+  },
+  {
+    "slug": "servicios-generales",
+    "n": 19,
+    "lang": "es",
+    "correct": "c",
+    "text": "Al configurar Eduroam en un portátil, es importante escribir el dominio en el usuario de la siguiente manera:",
+    "options": [
+      "usuario@icmab-csic.es",
+      "usuario@eduroam.org",
+      "usuario@csic.es"
+    ]
+  },
+  {
+    "slug": "servicios-generales",
+    "n": 20,
+    "lang": "es",
+    "correct": "b",
+    "text": "¿Qué es el RDP (Remote Desktop Protocol) y para qué se usa según la documentación?",
+    "options": [
+      "Un protocolo para imprimir desde fuera del centro",
+      "Permite conectarse a un equipo dentro de la red local (ej. server sciencia1) para usar sus recursos",
+      "Un antivirus que protege la red"
+    ]
+  },
+  {
+    "slug": "servicios-generales",
+    "n": 21,
+    "lang": "es",
+    "correct": "b",
+    "text": "Si intentas usar RDP desde fuera del instituto usando VPN y la autenticación falla, ¿qué solución se sugiere en el documento?",
+    "options": [
+      "Reiniciar el portátil",
+      "En \"Show options\", escribir el usuario como ICMAB-CSIC\\{tu_usuario}",
+      "Cambiar la contraseña del servidor sciencia1"
+    ]
+  },
+  {
+    "slug": "servicios-generales",
+    "n": 22,
+    "lang": "es",
+    "correct": "c",
+    "text": "Tras pasar un periodo de trabajo en el Sinchrotron ALBA, ¿se puede conectar el ordenador directamente a la red del ICMAB?",
+    "options": [
+      "No, nunca",
+      "Sí, sin problemas",
+      "Sí, pero el ordenador tiene que pasar una cuarentena en el departamento de informática."
+    ]
+  },
+  {
+    "slug": "servicios-generales",
+    "n": 23,
+    "lang": "es",
+    "correct": "a",
+    "text": "¿Qué unidad de red personal te permite guardar datos y acceder a ellos desde cualquier equipo del dominio ICMAB donde inicies sesión?",
+    "options": [
+      "La unidad Z: (HOME)",
+      "La carpeta de descargas del equipo local",
+      "El servidor \\\\sprint"
+    ]
+  },
+  {
+    "slug": "servicios-generales",
+    "n": 24,
+    "lang": "es",
+    "correct": "b",
+    "text": "Para imprimir documentos en cualquier impresora del ICMAB, primero debes asegurarte de tener instalados los drivers. ¿Dónde se encuentran?",
+    "options": [
+      "En la página web de los fabricantes",
+      "Accediendo a \\\\sprint en el explorador y ejecutando ICMAB-PRINTERS",
+      "En la unidad de disco Z:"
+    ]
+  },
+  {
+    "slug": "servicios-generales",
+    "n": 25,
+    "lang": "es",
+    "correct": "b",
+    "text": "Una vez enviada una impresión a la cola, ¿qué debes hacer en la impresora para sacar el documento?",
+    "options": [
+      "Nada, sale solo inmediatamente",
+      "Iniciar sesión con tu cuenta de dominio o código de impresora y seleccionar \"Liberar Impresión\"",
+      "Llamar a soporte para que te lo saquen"
+    ]
+  },
+  {
+    "slug": "servicios-generales",
+    "n": 26,
+    "lang": "es",
+    "correct": "b",
+    "text": "¿Cómo se puede enviar un documento escaneado directamente a tu correo electrónico?",
+    "options": [
+      "Copiando la imagen con una cámara y enviándola por WhatsApp",
+      "Iniciando sesión en la impresora, seleccionando \"Escanear\" y eligiendo la opción de enviar al email",
+      "No es posible, solo se puede guardar en la red"
+    ]
+  },
+  {
+    "slug": "servicios-generales",
+    "n": 27,
+    "lang": "es",
+    "correct": "b",
+    "text": "¿Qué aplicación móvil se debe instalar para gestionar los códigos de la autenticación en dos factores (2FA) del correo?",
+    "options": [
+      "Authenticator de Apple",
+      "Google Authenticator",
+      "AnyDesk"
+    ]
+  },
+  {
+    "slug": "servicios-generales",
+    "n": 28,
+    "lang": "es",
+    "correct": "b",
+    "text": "Si pierdes tu teléfono móvil y no puedes generar el código 2FA, ¿qué debes haber hecho antes para poder recuperar el acceso al correo?",
+    "options": [
+      "Nada, hay que esperar a que expire la cuenta",
+      "Haber anotado o impreso los códigos de un solo uso (One-use Codes) disponibles en las preferencias de la cuenta",
+      "Eliminar la cuenta y crear una nueva"
+    ]
+  },
+  {
+    "slug": "servicios-generales",
+    "n": 29,
+    "lang": "es",
+    "correct": "a",
+    "text": "¿Qué servidor SMTP se debe configurar para enviar correos desde una cuenta CSIC externa en Zimbra?",
+    "options": [
+      "smtpin.csic.es",
+      "correo.csic.es",
+      "mail.icmab.es"
+    ]
+  },
+  {
+    "slug": "servicios-generales",
+    "n": 30,
+    "lang": "es",
+    "correct": "b",
+    "text": "Si tienes problemas técnicos o dudas que no se resuelven con esta documentación, ¿cuál es el canal oficial de soporte?",
+    "options": [
+      "Llamar por teléfono a la gerencia",
+      "Abrir un ticket en la aplicación web de soporte",
+      "Escribir un correo a todo el personal del centro"
+    ]
+  },
+  {
+    "slug": "servicios-generales",
+    "n": 31,
+    "lang": "es",
+    "correct": "a",
+    "text": "Si queremos que alguna publicación aparezca en el repositorio del CSIC, ¿qué deberíamos hacer?",
+    "options": [
+      "Enviar el artículo al bibliotecario del ICMAB – Alejandro Santos",
+      "El CSIC no tiene repositorio",
+      "Consultar al gerente – Joan Ricard"
+    ]
+  },
+  {
+    "slug": "servicios-generales",
+    "n": 32,
+    "lang": "es",
+    "correct": "b",
+    "text": "¿Cómo podríamos saber en qué revistas se puede hacer una publicación en abierto?",
+    "options": [
+      "Consultando directamente a la revista en la que queremos hacer la publicación",
+      "Consultando al bibliotecario del ICMAB – Alejandro Santos",
+      "No se puede saber"
+    ]
+  },
+  {
+    "slug": "servicios-generales",
+    "n": 33,
+    "lang": "es",
+    "correct": "b",
+    "text": "¿Para qué sirve el ORCID?",
+    "options": [
+      "no sirve para nada",
+      "Para identificar a un investigador y así evitar confusiones de nombre",
+      "Para identificar un artículo publicado"
+    ]
+  },
+  {
+    "slug": "unidades-estrategicas",
+    "n": 1,
+    "lang": "es",
+    "correct": "c",
+    "text": "¿Cuál de estas tareas NO forma parte habitualmente del departamento de Comunicación?",
+    "options": [
+      "Gestión de redes sociales",
+      "Organización de eventos",
+      "Mantenimiento de laboratorios"
+    ]
+  },
+  {
+    "slug": "unidades-estrategicas",
+    "n": 2,
+    "lang": "es",
+    "correct": "a",
+    "text": "¿Cuál de estos canales utilizamos para difundir contenidos del ICMAB?",
+    "options": [
+      "Redes sociales",
+      "Sistemas de control de los laboratorios",
+      "Gestión de muestras científicas"
+    ]
+  },
+  {
+    "slug": "unidades-estrategicas",
+    "n": 3,
+    "lang": "es",
+    "correct": "a",
+    "text": "¿Cuál de estas tareas puede asumir Comunicación cuando el ICMAB organiza un seminario?",
+    "options": [
+      "Preparación de la sala",
+      "Evaluación de los resultados científicos del ponente",
+      "Gestión de las publicaciones científicas del ponente"
+    ]
+  },
+  {
+    "slug": "unidades-estrategicas",
+    "n": 4,
+    "lang": "es",
+    "correct": "b",
+    "text": "¿Con qué periodicidad se elabora la ICMAB Newsletter?",
+    "options": [
+      "Cada día",
+      "Cada semana",
+      "Cada mes"
+    ]
+  },
+  {
+    "slug": "unidades-estrategicas",
+    "n": 5,
+    "lang": "es",
+    "correct": "a",
+    "text": "¿Cuál de estos materiales gráficos puede elaborar el departamento de Comunicación para ferias y eventos?",
+    "options": [
+      "Roll-ups",
+      "Informes económicos",
+      "Protocolos de seguridad de laboratorio"
+    ]
+  },
+  {
+    "slug": "unidades-estrategicas",
+    "n": 6,
+    "lang": "es",
+    "correct": "b",
+    "text": "¿Cuál de estas publicaciones del departamento tiene una periodicidad mensual?",
+    "options": [
+      "ICMAB Newsletter",
+      "Research Pulse",
+      "Anuncios de seminarios"
+    ]
+  },
+  {
+    "slug": "unidades-estrategicas",
+    "n": 7,
+    "lang": "es",
+    "correct": "a",
+    "text": "¿Cuál de estos proyectos forma parte de los proyectos internos de divulgación que coordina y difunde Comunicación?",
+    "options": [
+      "LabEnClass",
+      "Noche de la Investigación",
+      "Fiesta de la Ciencia de Barcelona"
+    ]
+  },
+  {
+    "slug": "unidades-estrategicas",
+    "n": 8,
+    "lang": "es",
+    "correct": "a",
+    "text": "En el marco de la Comisión CIGID, ¿cuál de estas acciones cuenta con el apoyo de Comunicación?",
+    "options": [
+      "Difusión de actividades vinculadas al 11F, el 8M y el 25N",
+      "Gestión de las compras de reactivos",
+      "Organización de las defensas de tesis"
+    ]
+  },
+  {
+    "slug": "unidades-estrategicas",
+    "n": 9,
+    "lang": "es",
+    "correct": "a",
+    "text": "¿Cuál de estas tareas forma parte del trabajo de Comunicación en el ámbito de la prensa?",
+    "options": [
+      "Hacer seguimiento de las apariciones del ICMAB en los medios",
+      "Preparar los certificados de asistencia a los seminarios",
+      "Coordinar las visitas escolares"
+    ]
+  },
+  {
+    "slug": "unidades-estrategicas",
+    "n": 10,
+    "lang": "es",
+    "correct": "c",
+    "text": "¿Cuál de estas tareas está prevista dentro del proyecto Materials Inspire?",
+    "options": [
+      "Coordinar el programa ESCOLAB",
+      "Gestionar las redes sociales de la Comisión de Seminarios",
+      "Crear la web del proyecto, buscar fotografías y completar sus contenidos"
+    ]
+  },
+  {
+    "slug": "unidades-estrategicas",
+    "n": 11,
+    "lang": "es",
+    "correct": "c",
+    "text": "El presupuesto en Proyectos Europeos Horizonte Europa: ¿podemos incluir los costes de un investigador que es funcionario?",
+    "options": [
+      "No, Horizonte Europa solo financia nuevas contrataciones vinculadas al proyecto.",
+      "Sí, siempre que el investigador dedique el 100 % de su jornada al proyecto.",
+      "Sí, siempre que después rellene las hojas de dedicación horaria y el total en todos los proyectos que participa no sea mayor al 100%"
+    ]
+  },
+  {
+    "slug": "unidades-estrategicas",
+    "n": 12,
+    "lang": "es",
+    "correct": "c",
+    "text": "Elegibilidad en proyectos europeos Horizonte Europa: ¿puede entrar un socio de un tercer país? Un investigador quiere incorporar a un grupo excelente de un país no asociado a Horizonte Europa. Su contribución científica sería esencial para el proyecto. ¿Qué debe comprobarse antes de incluirlo en el consorcio?",
+    "options": [
+      "Basta con que el coordinador justifique que el socio es científicamente imprescindible para que reciba financiación europea.",
+      "Si el país no está asociado, la entidad no puede participar en ningún proyecto colaborativo de Horizonte Europa.",
+      "Hay que comprobar el país y la entidad, las condiciones específicas del topic y las reglas de financiación aplicables: participar en el consorcio y tener derecho a recibir financiación europea no son lo mismo."
+    ]
+  },
+  {
+    "slug": "unidades-estrategicas",
+    "n": 13,
+    "lang": "es",
+    "correct": "a",
+    "text": "¿Qué contactos, además del Investigador Principal, debo poner en una propuesta de proyecto europeo Horizonte Europa?",
+    "options": [
+      "Gerencia ICMAB – Joan Ricard",
+      "Laura Cabana Project Manager Strategic Units",
+      "A cualquiera de la Strategic Projects Unit - Montse Salas o Laura Cabana"
+    ]
+  },
+  {
+    "slug": "unidades-estrategicas",
+    "n": 14,
+    "lang": "es",
+    "correct": "c",
+    "text": "¿Cuál de estas funciones NO realiza una gestora de proyectos?",
+    "options": [
+      "Hacer seguimiento de los indicadores y resultados comprometidos.",
+      "Preparar informes de seguimiento para las entidades financiadoras.",
+      "Conseguir que los investigadores publiquen en Nature"
+    ]
+  },
+  {
+    "slug": "unidades-estrategicas",
+    "n": 15,
+    "lang": "es",
+    "correct": "a",
+    "text": "¿Qué sucede cuando un investigador cree que algo se puede pagar con el proyecto?",
+    "options": [
+      "La gestora comprueba si el gasto es elegible y está previsto en el presupuesto.",
+      "Se puede pagar sin problemas",
+      "La AGE envía un aumento de presupuesto"
+    ]
+  },
+  {
+    "slug": "unidades-estrategicas",
+    "n": 16,
+    "lang": "ca",
+    "correct": "b",
+    "text": "Quina d'aquestes activitats forma part de la feina de la Talent Officer de l'ICMAB?",
+    "options": [
+      "Dissenyar nous equips de laboratori per a la recerca en nanomaterials.",
+      "Acompanyar els investigadors i investigadores en el seu desenvolupament professional i planificació de carrera.",
+      "Supervisar els experiments de microscòpia electrònica."
+    ]
+  },
+  {
+    "slug": "unidades-estrategicas",
+    "n": 17,
+    "lang": "ca",
+    "correct": "c",
+    "text": "Quin esdeveniment va impulsar la oficina de talent per ajudar els nous membres de la comunitat ICMAB a integrar-se al centre?",
+    "options": [
+      "ICMAB 40th anniversary",
+      "A Summer School on Materials Science",
+      "Welcome Day"
+    ]
+  },
+  {
+    "slug": "unidades-estrategicas",
+    "n": 18,
+    "lang": "ca",
+    "correct": "c",
+    "text": "Per què la Talent Officer va participar en un workshop europeu a Brussel·les sobre ResearchComp?",
+    "options": [
+      "Per presentar una nova patent desenvolupada a l'ICMAB.",
+      "Per negociar infraestructures científiques europees.",
+      "Per compartir l'experiència de l'ICMAB en desenvolupament del talent i competències dels investigadors."
+    ]
+  },
+  {
+    "slug": "unidades-estrategicas",
+    "n": 19,
+    "lang": "ca",
+    "correct": "c",
+    "text": "Quin és un dels objectius de la xarxa Alumni de l'ICMAB impulsada des de l’oficina de Talent?",
+    "options": [
+      "Crear una base de dades de patents històriques.",
+      "Coordinar vacances internacionals per als investigadors.",
+      "Mantenir el contacte amb antics membres de l'ICMAB i facilitar oportunitats de networking i desenvolupament professional."
+    ]
+  },
+  {
+    "slug": "unidades-estrategicas",
+    "n": 20,
+    "lang": "ca",
+    "correct": "b",
+    "text": "Quin és el principal propòsit de l’oficina de talent dins de l'Àrea d'Estratègia de l'ICMAB?",
+    "options": [
+      "Augmentar el nombre de publicacions científiques del centre en revistes del primer quartil.",
+      "Atraure, desenvolupar i retenir talent al llarg de totes les etapes de la carrera investigadora.",
+      "Gestionar les infraestructures científiques singulars."
+    ]
+  },
+  {
+    "slug": "unidades-estrategicas",
+    "n": 21,
+    "lang": "ca",
+    "correct": "a",
+    "text": "Quina d'aquestes activitats forma part de la feina de la Talent Officer de l'ICMAB?",
+    "options": [
+      "Revisar i assessorar en les propostes de convocatòries de personal com les MSCA-IF, BP, RyC, ATRAE i ICREA",
+      "Escriure totes les propostes de captació de talent.",
+      "Gestionar les infraestructures científiques singulars."
+    ]
+  },
+  {
+    "slug": "unidades-estrategicas",
+    "n": 22,
+    "lang": "ca",
+    "correct": "b",
+    "text": "Quina d'aquestes respostes no és correcta i no s'ha de posar a les propostes de projecte.",
+    "options": [
+      "Tenim una Patente Prioritaria a España Concedida",
+      "Tenim una PCT concedida",
+      "Tenim una Sol·licitud de Patent Europea"
+    ]
+  },
+  {
+    "slug": "unidades-estrategicas",
+    "n": 23,
+    "lang": "ca",
+    "correct": "a",
+    "text": "Soc personal de recerca del CSIC i vull fundar una empresa basada en el coneixement (Spin-off) i seguir fent recerca a l'ICMAB: els % de propietat de l'empresa il·legal és:",
+    "options": [
+      "20 % jo, 80 % un inversor de capital risc",
+      "15 % jo, 10 % el CSIC, 75 % un inversor de capital risc",
+      "10 % jo, 90 % un inversor de capital risc"
+    ]
+  },
+  {
+    "slug": "unidades-estrategicas",
+    "n": 24,
+    "lang": "ca",
+    "correct": "b",
+    "text": "El coordinador-responsable d'emprenedoria de la Vicepresidència de Transferència i Innovació (VIT) de tot el CSIC és:",
+    "options": [
+      "Javier Maria",
+      "Javier Etxabe",
+      "Alfonso del Rey"
+    ]
+  },
+  {
+    "slug": "unidades-estrategicas",
+    "n": 25,
+    "lang": "ca",
+    "correct": "a",
+    "text": "Quan el personal de la KTU pregunta si s'ha fet una disseminació dels resultats abans de sol·licitar la patent és per saber si trobarem problemes en:",
+    "options": [
+      "L'examen de novetat",
+      "L'examen d'activitat inventiva",
+      "L'examen aplicabilitat industrial"
+    ]
+  },
+  {
+    "slug": "investigacion",
+    "n": 1,
+    "lang": "es",
+    "correct": "c",
+    "text": "¿Qué entidad financia el mayor número de los proyectos de investigación en el ICMAB?",
+    "options": [
+      "CSIC",
+      "Generalitat de Catalunya",
+      "Agencia Estatal de Investigación (AEI)"
+    ]
+  },
+  {
+    "slug": "investigacion",
+    "n": 2,
+    "lang": "es",
+    "correct": "a",
+    "text": "¿Los estudiantes del CSC son personal del CSIC?",
+    "options": [
+      "No, están de estancia",
+      "Sí los que tienen un contrato CSIC",
+      "Sí, automáticamente al matricularse"
+    ]
+  },
+  {
+    "slug": "investigacion",
+    "n": 3,
+    "lang": "es",
+    "correct": "a",
+    "text": "¿Cuántos doctorandos han salido del ICMAB?",
+    "options": [
+      "Aproximadamente 500",
+      "Aproximadamente 200",
+      "Aproximadamente 2000"
+    ]
+  },
+  {
+    "slug": "investigacion",
+    "n": 4,
+    "lang": "es",
+    "correct": "a",
+    "text": "¿Cuál de estas NO es una línea del Severo Ochoa?",
+    "options": [
+      "M4MTH",
+      "M4NRG",
+      "M4ELC"
+    ]
+  },
+  {
+    "slug": "investigacion",
+    "n": 5,
+    "lang": "es",
+    "correct": "a",
+    "text": "¿Quién trabaja con gusanos en el ICMAB?",
+    "options": [
+      "El grupo de Anna Laromaine",
+      "Un grupo de Soft Matter",
+      "El personal de mantenimiento"
+    ]
+  },
+  {
+    "slug": "investigacion",
+    "n": 6,
+    "lang": "es",
+    "correct": "a",
+    "text": "¿Cuál es la probabilidad de conseguir financiación de un proyecto europeo?",
+    "options": [
+      "Menos del 10 por ciento",
+      "Alrededor del 25 por ciento",
+      "Alrededor del 90 por ciento"
+    ]
+  },
+  {
+    "slug": "investigacion",
+    "n": 7,
+    "lang": "es",
+    "correct": "a",
+    "text": "¿Cuánto cuesta una línea de Sinchrotron?",
+    "options": [
+      "Entre 6 y 35 millones de euros",
+      "Entre 1 y 5 millones de euros",
+      "500.000 euros"
+    ]
+  },
+  {
+    "slug": "investigacion",
+    "n": 8,
+    "lang": "es",
+    "correct": "a",
+    "text": "¿Cuántos niveles tiene la carrera investigadora del CSIC?",
+    "options": [
+      "3",
+      "5",
+      "2"
+    ]
+  },
+  {
+    "slug": "investigacion",
+    "n": 9,
+    "lang": "es",
+    "correct": "b",
+    "text": "¿Cuánto cuesta solicitar una patente?",
+    "options": [
+      "Entre 10.000 y 30.000 euros",
+      "Entre 2.000 y 5.000 euros",
+      "500 euros"
+    ]
+  },
+  {
+    "slug": "investigacion",
+    "n": 10,
+    "lang": "es",
+    "correct": "a",
+    "text": "¿Qué material es más reciente?",
+    "options": [
+      "MXene",
+      "ZIF",
+      "Grafeno"
+    ]
+  },
+  {
+    "slug": "investigacion",
+    "n": 11,
+    "lang": "es",
+    "correct": "b",
+    "text": "¿Cuál es la convocatoria más esperada en el ICMAB?",
+    "options": [
+      "ERC",
+      "PID",
+      "PDC"
+    ]
+  },
+  {
+    "slug": "investigacion",
+    "n": 12,
+    "lang": "es",
+    "correct": "a",
+    "text": "¿En qué portal se consultan las comunicaciones de una solicitud a la AEI?",
+    "options": [
+      "FACILITA",
+      "Carpeta Ciudadana",
+      "ORCID"
+    ]
+  },
+  {
+    "slug": "investigacion",
+    "n": 13,
+    "lang": "es",
+    "correct": "c",
+    "text": "¿Qué son los remanentes?",
+    "options": [
+      "Beneficios obtenidos por publicaciones científicas",
+      "Dinero reservado para emergencias",
+      "Fondos no gastados de un proyecto y aun disponibles"
+    ]
+  },
+  {
+    "slug": "investigacion",
+    "n": 14,
+    "lang": "es",
+    "correct": "a",
+    "text": "¿Cuánto cuesta participar en un congreso?",
+    "options": [
+      "Entre 1.000 y 3.000 euros",
+      "Alrededor de 500 euros",
+      "Alrededor de 200 euros"
+    ]
+  },
+  {
+    "slug": "investigacion",
+    "n": 15,
+    "lang": "es",
+    "correct": "a",
+    "text": "¿Puede un investigador pagarse su propio sueldo con un proyecto?",
+    "options": [
+      "Sí, en algunas convocatorias como ERC",
+      "Sí, siempre",
+      "No, nunca"
+    ]
+  },
+  {
+    "slug": "investigacion",
+    "n": 16,
+    "lang": "es",
+    "correct": "c",
+    "text": "¿Qué IP es líder de un grupo de música?",
+    "options": [
+      "Esther Barrenas",
+      "Ninguno",
+      "Mariano Campoy"
+    ]
+  },
+  {
+    "slug": "investigacion",
+    "n": 17,
+    "lang": "es",
+    "correct": "a",
+    "text": "¿Cuál de estos temas de investigación existe en el ICMAB?",
+    "options": [
+      "Nieve artificial",
+      "Lluvia artificial",
+      "Adaptación al cambio climatico"
+    ]
+  },
+  {
+    "slug": "investigacion",
+    "n": 18,
+    "lang": "es",
+    "correct": "b",
+    "text": "¿Qué significan las siglas IP?",
+    "options": [
+      "Investigación Principal",
+      "Investigador Principal",
+      "Intervención Provincial"
+    ]
+  },
+  {
+    "slug": "investigacion",
+    "n": 19,
+    "lang": "es",
+    "correct": "b",
+    "text": "¿Dónde hay que tirar un residuo orgánico?",
+    "options": [
+      "Por la pica",
+      "En el bidón de residuos halogenados/no halogenados",
+      "Dejar evaporarlo en la campana extractora de gases"
+    ]
+  },
+  {
+    "slug": "investigacion",
+    "n": 20,
+    "lang": "es",
+    "correct": "a",
+    "text": "¿En qué rango de longitudes de onda comprende la luz blanca?",
+    "options": [
+      "De 380 nm a 750 nm",
+      "De 500 nm a 800 nm",
+      "De 4mm a 3.5m"
+    ]
+  },
+  {
+    "slug": "investigacion",
+    "n": 21,
+    "lang": "es",
+    "correct": "a",
+    "text": "¿Qué es un DOI?",
+    "options": [
+      "Un identificador digital de una publicación",
+      "Una licencia de publicación en acceso abierto",
+      "Un índice de impacto de revistas"
+    ]
+  },
+  {
+    "slug": "investigacion",
+    "n": 22,
+    "lang": "es",
+    "correct": "c",
+    "text": "¿Cuál no es una beca de post-Docs?",
+    "options": [
+      "Beatriu de Pinós",
+      "Torres Quevedo",
+      "Eloísa del Pino"
+    ]
+  },
+  {
+    "slug": "investigacion",
+    "n": 23,
+    "lang": "es",
+    "correct": "c",
+    "text": "¿Cuál de estas no es una nanopartícula?",
+    "options": [
+      "Quatsomas",
+      "SPIONs",
+      "Ironsomes"
+    ]
+  },
+  {
+    "slug": "investigacion",
+    "n": 24,
+    "lang": "es",
+    "correct": "b",
+    "text": "¿Qué línea de gas no puedes encontrar en los laboratorios del ICMAB?",
+    "options": [
+      "Argón",
+      "Xenón",
+      "Dióxido de carbono"
+    ]
+  },
+  {
+    "slug": "investigacion",
+    "n": 25,
+    "lang": "es",
+    "correct": "c",
+    "text": "¿Cuáles de estas líneas de investigación no pertenecen al ICMAB?",
+    "options": [
+      "Materiales para la salud",
+      "Materiales para la energía",
+      "Materiales para el medio ambiente"
+    ]
+  },
+  {
+    "slug": "investigacion",
+    "n": 26,
+    "lang": "es",
+    "correct": "c",
+    "text": "¿Cuántos años son los mínimos para poder defender la tesis de doctorado?",
+    "options": [
+      "1",
+      "2",
+      "3"
+    ]
+  },
+  {
+    "slug": "investigacion",
+    "n": 27,
+    "lang": "es",
+    "correct": "c",
+    "text": "¿Qué puedes llevar en un laboratorio del ICMAB?",
+    "options": [
+      "Pantalón corto si llevas bata de laboratorio larga",
+      "Lentillas si llevas gafas de protección",
+      "Anillos en las manos con guantes puestos"
+    ]
+  },
+  {
+    "slug": "investigacion",
+    "n": 28,
+    "lang": "es",
+    "correct": "a",
+    "text": "¿Cuál no es una beca de PhD?",
+    "options": [
+      "Beatriu de Pinós",
+      "Joan Oró",
+      "INPHINIT"
+    ]
+  },
+  {
+    "slug": "investigacion",
+    "n": 29,
+    "lang": "es",
+    "correct": "a",
+    "text": "¿Cómo se les llama a los investigadores Predoctorales?",
+    "options": [
+      "PhD",
+      "Investigadores Predoctorales",
+      "Predoc"
+    ]
+  },
+  {
+    "slug": "investigacion",
+    "n": 30,
+    "lang": "ca",
+    "correct": "a",
+    "text": "Quina quantitat de mostra es necessita per fer un anàlisis de ATG o DSC?",
+    "options": [
+      "Entre 2 y 10 mg mínim",
+      "Menys d’1 mg",
+      "Entre 500g i 1Kg"
+    ]
+  },
+  {
+    "slug": "investigacion",
+    "n": 31,
+    "lang": "ca",
+    "correct": "a",
+    "text": "Per què fem servir el CO₂ com a dissolvent en el servei de SOFT?",
+    "options": [
+      "Perquè és econòmic, poc tòxic i no inflamable.",
+      "Perquè és líquid a temperatura ambient.",
+      "Perquè és un gas noble que no reacciona mai."
+    ]
+  },
+  {
+    "slug": "investigacion",
+    "n": 32,
+    "lang": "ca",
+    "correct": "b",
+    "text": "Cal recobrir la mostra amb un material conductor abans d’analitzar-la al SEM?",
+    "options": [
+      "Sí, sempre.",
+      "Depèn de la conductivitat de la mostra.",
+      "No, mai cal recobrir-la."
+    ]
+  },
+  {
+    "slug": "investigacion",
+    "n": 33,
+    "lang": "ca",
+    "correct": "a",
+    "text": "Quin tipus d’electrons s’utilitzen principalment per formar la imatge en un TEM?",
+    "options": [
+      "Electrons transmesos a través de la mostra.",
+      "Electrons secundaris emesos per la superfície.",
+      "Protons accelerats a través de la mostra."
+    ]
+  },
+  {
+    "slug": "investigacion",
+    "n": 34,
+    "lang": "ca",
+    "correct": "a",
+    "text": "Quins tipus de mostres es poden analitzar al servei de difracció de raigs X de l’ICMAB?",
+    "options": [
+      "Pols, capil·lars i capes fines.",
+      "Només mostres en pols.",
+      "Només mostres líquides."
+    ]
+  },
+  {
+    "slug": "investigacion",
+    "n": 35,
+    "lang": "ca",
+    "correct": "a",
+    "text": "A quin nivell de bioseguretat treballa el Bioservice de l’ICMAB?",
+    "options": [
+      "BSL-2: nivell 2, per treballar amb agents biològics de risc moderat.",
+      "BSL-1: nivell 1, per treballar amb agents biològics de risc baix.",
+      "BSL-4: nivell 4, per treballar amb agents biològics d’alt risc."
+    ]
+  },
+  {
+    "slug": "investigacion",
+    "n": 36,
+    "lang": "ca",
+    "correct": "a",
+    "text": "Quines propietats podem caracteritzar amb el servei de Baixes Temperatures de l’ICMAB en condicions de baixa temperatura?",
+    "options": [
+      "Les propietats magnètiques i de transport elèctric sota camps magnètics controlats.",
+      "La cristal·linitat i les fases cristal·lines mitjançant difracció.",
+      "La superfície específica i la porositat mitjançant adsorció de gasos."
+    ]
+  },
+  {
+    "slug": "investigacion",
+    "n": 37,
+    "lang": "ca",
+    "correct": "b",
+    "text": "Què significa que la sala blanca de la Plataforma Nanoquim de l’ICMAB sigui de classe ISO 7?",
+    "options": [
+      "Que l’aire es renova completament cada 7 minuts.",
+      "Que es limita la concentració de partícules a l’aire segons uns criteris establerts.",
+      "Que només s’hi poden fabricar materials de 7 nanòmetres."
+    ]
+  },
+  {
+    "slug": "investigacion",
+    "n": 38,
+    "lang": "ca",
+    "correct": "c",
+    "text": "Quina tècnica del Laboratori de Tècniques Espectroscòpiques de l’ICMAB permet detectar espècies paramagnètiques i radicals lliures?",
+    "options": [
+      "FT-IR (espectroscòpia infraroja).",
+      "UV-Vis-NIR (espectroscòpia ultraviolada, visible i infraroig proper).",
+      "EPR (ressonància paramagnètica electrònica)."
+    ]
+  },
+  {
+    "slug": "investigacion",
+    "n": 39,
+    "lang": "ca",
+    "correct": "c",
+    "text": "Quins gasos es poden utilitzar en una anàlisi BET al servei de l’ICMAB?",
+    "options": [
+      "Oxigen (O₂), hidrogen (H₂) i heli (He).",
+      "Vapor d’aigua",
+      "Nitrogen (N₂), argó (Ar) i diòxid de carboni (CO₂)."
+    ]
+  },
+  {
+    "slug": "investigacion",
+    "n": 40,
+    "lang": "ca",
+    "correct": "a",
+    "text": "Què permet fabricar la tècnica de deposició per làser polsat (PLD) de l’ICMAB?",
+    "options": [
+      "Pel·lícules primes d’òxids complexos i heteroestructures.",
+      "Pols de materials mitjançant mòlta mecànica.",
+      "Làmines de xocolata amb precisió atòmica."
+    ]
+  },
+  {
+    "slug": "investigacion",
+    "n": 41,
+    "lang": "ca",
+    "correct": "b",
+    "text": "Què podem caracteritzar amb el servei de microscòpia de superfícies de l’ICMAB?",
+    "options": [
+      "Només la composició química del material.",
+      "La topografia i les propietats físiques de les superfícies a escala nano i micromètrica.",
+      "La velocitat de creixement de les plantes."
+    ]
+  },
+  {
+    "slug": "investigacion",
+    "n": 42,
+    "lang": "ca",
+    "correct": "a",
+    "text": "Què es fa amb els ingressos dels serveis cientificotècnics?",
+    "options": [
+      "Contribueixen a renovar i mantenir els equips del servei.",
+      "Es destinen a comprar material d’oficina.",
+      "Es fan servir per finançar vacances del personal tècnic."
+    ]
+  },
+  {
+    "slug": "investigacion",
+    "n": 43,
+    "lang": "ca",
+    "correct": "c",
+    "text": "De què depenen els serveis cientificotècnics?",
+    "options": [
+      "Depenen dels diferents grups de recerca.",
+      "Formen part d’un únic grup de recerca",
+      "Són una entitat independent dels grups de recerca."
+    ]
+  },
+  {
+    "slug": "investigacion",
+    "n": 44,
+    "lang": "ca",
+    "correct": "a",
+    "text": "Què ajuda a agilitzar el treball dels serveis cientificotècnics?",
+    "options": [
+      "Fer peticions clares i identificar bé les mostres.",
+      "Demanar «el de sempre» sense més explicacions.",
+      "Esperar que els equips funcionin a velocitat il·limitada."
+    ]
+  },
+  {
+    "slug": "investigacion",
+    "n": 45,
+    "lang": "ca",
+    "correct": "c",
+    "text": "Quines habilitats són importants per treballar en un servei cientificotècnic?",
+    "options": [
+      "Dominar només la part tècnica, sense tractar amb els usuaris.",
+      "Llegir la ment dels usuaris abans que facin la petició.",
+      "Saber comunicar-se, organitzar-se i gestionar situacions d’estrès."
+    ]
+  },
+  {
+    "slug": "investigacion",
+    "n": 46,
+    "lang": "ca",
+    "correct": "a",
+    "text": "Quin tipus d’assessorament científic ofereixen els serveis cientificotècnics de l’ICMAB?",
+    "options": [
+      "Orientació sobre quines tècniques utilitzar i què es pot caracteritzar.",
+      "Formació completa en totes les àrees de recerca.",
+      "Interpretació dels somnis dels investigadors."
+    ]
+  },
+  {
+    "slug": "investigacion",
+    "n": 47,
+    "lang": "ca",
+    "correct": "b",
+    "text": "Qui pot utilitzar els serveis cientificotècnics de l’ICMAB?",
+    "options": [
+      "Només els investigadors de l’ICMAB.",
+      "Usuaris interns, altres centres de recerca i empreses.",
+      "Qualsevol persona que passi pel laboratori."
+    ]
+  },
+  {
+    "slug": "investigacion",
+    "n": 48,
+    "lang": "ca",
+    "correct": "c",
+    "text": "Què és important fer abans de sol·licitar una anàlisi?",
+    "options": [
+      "Enviar una descripció general de la mostra i demanar una anàlisi estàndard.",
+      "Esperar que els tècnics endevinin què necessitem.",
+      "Explicar les necessitats, les característiques de la mostra i l’objectiu de l’estudi."
+    ]
+  },
+  {
+    "slug": "administracion-direccion",
+    "n": 1,
+    "lang": "es",
+    "correct": "c",
+    "text": "¿Cómo debe de permanecer la puerta de entrada al ICMAB?",
+    "options": [
+      "Abierta, así se facilita la entrada a cualquier persona que quiera acceder",
+      "Si hay afluencia de gente, abierta y, en caso contrario, cerrada",
+      "Siempre cerrada"
+    ]
+  },
+  {
+    "slug": "administracion-direccion",
+    "n": 2,
+    "lang": "es",
+    "correct": "b",
+    "text": "La tarjeta identificativa, ¿cuál es su correcta función/utilidad?",
+    "options": [
+      "No sirve para nada",
+      "Se usa para entrar y salir del centro, fichar la jornada de trabajo y se debe de llevar siempre en un sitio visible",
+      "Únicamente para fichar la jornada de trabajo"
+    ]
+  },
+  {
+    "slug": "administracion-direccion",
+    "n": 3,
+    "lang": "es",
+    "correct": "a",
+    "text": "¿Qué hay que hacer para enviar un paquete por mensajería?",
+    "options": [
+      "Entregar a recepción el paquete preparado para su recogida, indicando la dirección de entrega, persona de contacto, teléfono, email y número de cuenta del proyecto al que se tiene que imputar",
+      "Entregar al departamento de compras el paquete preparado para su recogida, indicando la dirección de entrega, persona de contacto, teléfono, email y número de cuenta del proyecto al que se tiene que imputar",
+      "Llamar por a cualquier mensajero y entregarlo"
+    ]
+  },
+  {
+    "slug": "administracion-direccion",
+    "n": 4,
+    "lang": "es",
+    "correct": "b",
+    "text": "A la hora de tramitar un viaje de trabajo ¿De cuánto tiempo de plazo se dispone para entregar toda la documentación correspondiente una vez finalizado?",
+    "options": [
+      "No existe un plazo concreto",
+      "10 días",
+      "1 mes"
+    ]
+  },
+  {
+    "slug": "administracion-direccion",
+    "n": 5,
+    "lang": "es",
+    "correct": "a",
+    "text": "Al tramitar un viaje de trabajo, si marcas en SOROLLA la opción correspondiente al Anexo 15, ¿es suficiente?",
+    "options": [
+      "Además de marcar la opción, hay que cumplimentar e incorporar el Anexo 15",
+      "Sí, no es necesario realizar nada más",
+      "Solo se adjunta el documento si el viaje es internacional"
+    ]
+  },
+  {
+    "slug": "administracion-direccion",
+    "n": 6,
+    "lang": "es",
+    "correct": "a",
+    "text": "¿Quién tiene que firmar la comisión de servicio?",
+    "options": [
+      "El comisionado (o sea, la persona que viaja), su IP responsable y el director del centro",
+      "El comisionado (o sea, la persona que viaja)",
+      "El gerente y el director del centro"
+    ]
+  },
+  {
+    "slug": "administracion-direccion",
+    "n": 7,
+    "lang": "es",
+    "correct": "b",
+    "text": "¿Qué plazo hay para preparar la documentación necesaria para viajar?",
+    "options": [
+      "Mínimo 20 días antes para viajes nacionales, 30 para internacionales",
+      "Mínimo 10 días para viajes nacionales, 30 para internacionales",
+      "No existe plazo mínimo"
+    ]
+  },
+  {
+    "slug": "administracion-direccion",
+    "n": 8,
+    "lang": "es",
+    "correct": "c",
+    "text": "¿Hay que hacer una comisión de servicio si se va a trabajar a otro centro como el ALBA de Cerdanyola?",
+    "options": [
+      "Sí, siempre hay que hacer comisión de servicio si no se trabaja en la oficina",
+      "No, en ningún caso",
+      "No, se notifica a través del apartado de vacaciones de la intranet del CSIC"
+    ]
+  },
+  {
+    "slug": "administracion-direccion",
+    "n": 9,
+    "lang": "es",
+    "correct": "c",
+    "text": "En el caso de necesitar información sobre cómo debo gestionar mi viaje, ¿a quién debería consultar?",
+    "options": [
+      "A Gerencia – Joan Ricard",
+      "A la secretaria de dirección - Sara",
+      "Al departamento de viajes - Susana"
+    ]
+  },
+  {
+    "slug": "administracion-direccion",
+    "n": 10,
+    "lang": "es",
+    "correct": "c",
+    "text": "En los contratos de trabajadores predoctorales asociados a una beca/ayuda, ¿cuál es el día que establece CSIC para poder comenzar el contrato?",
+    "options": [
+      "No hay un día exacto, se puede empezar cuando se solicite",
+      "Los días 1 ó 16 de cada mes",
+      "El día 1 de cada mes"
+    ]
+  },
+  {
+    "slug": "administracion-direccion",
+    "n": 11,
+    "lang": "es",
+    "correct": "b",
+    "text": "En los contratos de bolsa CSIC en los cuales hay asociado una SOLAUT, ¿cuál es el día establecido por CSIC para poder comenzar a trabajar?",
+    "options": [
+      "El día 1 de cada mes",
+      "Los días 1 ó 16 de cada mes",
+      "No existe un día exacto, se puede empezar cuando se solicite"
+    ]
+  },
+  {
+    "slug": "administracion-direccion",
+    "n": 12,
+    "lang": "es",
+    "correct": "a",
+    "text": "¿Qué documentos se deben presentar obligatoriamente para realizar un contrato?",
+    "options": [
+      "Certificado médico, cuenta bancaria, nº de seguridad social (si se dispone de el), número de identificación, titulación académica",
+      "Certificado médico, cuenta bancaria, nº de identificación, titulación académica",
+      "Certificado médico, cuenta bancaria, número de identificación, titulación académica"
+    ]
+  },
+  {
+    "slug": "administracion-direccion",
+    "n": 13,
+    "lang": "es",
+    "correct": "b",
+    "text": "Si tengo que entregar un justificante por falta de asistencia al trabajo, ¿a quién debo entregarlo para su archivo?",
+    "options": [
+      "A mi supervisor",
+      "A recursos humanos – Sonia y Juan",
+      "No es necesario presentar justificante por falta de asistencia"
+    ]
+  },
+  {
+    "slug": "administracion-direccion",
+    "n": 14,
+    "lang": "es",
+    "correct": "b",
+    "text": "Al concederse un nuevo proyecto de investigación, es necesario comunicarlo a administración? En caso de ser necesario, ¿a quién se debe avisar?",
+    "options": [
+      "No, no es necesario",
+      "Sí, se debe avisar al departamento de Ingresos para que se incorpore en la base de datos de CSIC – Roberto",
+      "Sí, se debe avisar a gerencia – Joan Ricard"
+    ]
+  },
+  {
+    "slug": "administracion-direccion",
+    "n": 15,
+    "lang": "es",
+    "correct": "b",
+    "text": "¿Cuál de las siguientes herramientas habilita CSIC a su personal para, entre otras cosas, poder compartir archivos, chat laboral, calendario, tareas… ?",
+    "options": [
+      "Conecta",
+      "SACO",
+      "Whatsapp"
+    ]
+  },
+  {
+    "slug": "administracion-direccion",
+    "n": 16,
+    "lang": "es",
+    "correct": "c",
+    "text": "¿Se puede entrar al centro fuera del horario de apertura habitual?",
+    "options": [
+      "Sí, siempre",
+      "No, nunca",
+      "Sí, pero con una autorización previa que debe firmar gerencia"
+    ]
+  },
+  {
+    "slug": "administracion-direccion",
+    "n": 17,
+    "lang": "es",
+    "correct": "c",
+    "text": "¿Quién sube al aplicativo SIGUE.CORP las propuestas de proyecto de los IP?",
+    "options": [
+      "El mismo IP",
+      "Cualquier persona",
+      "Dirección, a través de su secretaria (Sara)"
+    ]
+  },
+  {
+    "slug": "administracion-direccion",
+    "n": 18,
+    "lang": "es",
+    "correct": "a",
+    "text": "Si necesitas tener una reunión con dirección (David), ¿qué debes hacer?",
+    "options": [
+      "Solicitar a su secretaria – Sara- que organice la reunión",
+      "Presentarte en su oficina en cualquier momento",
+      "Solicitar directamente a David que organice la reunión"
+    ]
+  },
+  {
+    "slug": "administracion-direccion",
+    "n": 19,
+    "lang": "es",
+    "correct": "a",
+    "text": "¿Cuál es el orden correcto en el proceso de compra?",
+    "options": [
+      "Solicitar presupuesto al proveedor, introducir el pedido en el sistema de compras, recibir lo solicitado, firmar el albarán de entrega y entregarlo en el departamento de compras",
+      "Hacer el pedido en el programa de compras, cogerlo si lo veo y no decir nada",
+      "No solicitar presupuesto al proveedor, introducir el pedido en el sistema de compras y olvidarme de él"
+    ]
+  },
+  {
+    "slug": "administracion-direccion",
+    "n": 20,
+    "lang": "es",
+    "correct": "b",
+    "text": "Si se necesita hacer un pedido de algo que cuesta más de 50.000€. ¿Cómo lo puedes gestionar?",
+    "options": [
+      "Haciendo un pedido en la aplicación de compras",
+      "Poniéndose en contacto con el departamento de licitaciones – José Calvo",
+      "Preguntando en gerencia – Joan Ricard"
+    ]
+  },
+  {
+    "slug": "administracion-direccion",
+    "n": 21,
+    "lang": "es",
+    "correct": "b",
+    "text": "¿Se puede hacer una compra después de haber recibido la factura del proveedor?",
+    "options": [
+      "Sí. Siempre",
+      "No, nunca. Los pedidos se hacen primero, siempre incluyendo el presupuesto del proveedor",
+      "Depende de lo que se quiera comprar"
+    ]
+  },
+  {
+    "slug": "administracion-direccion",
+    "n": 22,
+    "lang": "es",
+    "correct": "a",
+    "text": "¿Si tienes dudas sobre cómo gestionar una compra, a quién preguntarías cómo realizarla?",
+    "options": [
+      "A la persona encargada del departamento de compras – Jorgina y Pau",
+      "A cualquier persona de administración",
+      "Al gerente – Joan Ricard"
+    ]
+  },
+  {
+    "slug": "administracion-direccion",
+    "n": 23,
+    "lang": "es",
+    "correct": "c",
+    "text": "¿Cómo se llama el documento que nos hacen firmar cuando nos entregan un pedido?",
+    "options": [
+      "Factura",
+      "Presupuesto",
+      "Albarán de entrega"
+    ]
+  },
+  {
+    "slug": "administracion-direccion",
+    "n": 24,
+    "lang": "es",
+    "correct": "a",
+    "text": "¿En un mismo pedido se puede mezclar material inventariable con material no inventariable?",
+    "options": [
+      "No, nunca. Se debe hacer un pedido para material inventariable y otro para lo no inventariable",
+      "Sí, sin problema",
+      "Depende de lo que se pida"
+    ]
+  },
+  {
+    "slug": "administracion-direccion",
+    "n": 25,
+    "lang": "es",
+    "correct": "b",
+    "text": "Si recibes una factura del proveedor en tu email, ¿qué debes hacer?",
+    "options": [
+      "Eliminar el email o archivarlo",
+      "Avisar al proveedor de que siga los pasos indicados en el email que recibió con el pedido para evitar incidencias y reenviar la factura al departamento de facturación – M.ª Jesús y Begoña",
+      "Ninguna de las dos anteriores"
+    ]
+  },
+  {
+    "slug": "administracion-direccion",
+    "n": 26,
+    "lang": "es",
+    "correct": "b",
+    "text": "¿Sabes qué documento se necesita para certificar que se ha realizado la reparación de un equipo para poder pagar la factura?",
+    "options": [
+      "La factura",
+      "El certificado de conformidad (G7) firmado por el IP",
+      "No se necesita ningún documento en especial"
+    ]
+  },
+  {
+    "slug": "administracion-direccion",
+    "n": 27,
+    "lang": "es",
+    "correct": "a",
+    "text": "¿Qué documentación es necesaria para que el departamento de habilitación de pagos pueda gestionar el pago de una inscripción a un congreso?",
+    "options": [
+      "Factura emitida por la entidad organizadora y la solicitud de pago congreso con cargo a proyecto (G5)",
+      "Factura y certificado de asistencia al congreso",
+      "Únicamente la factura emitida por la entidad organizadora"
+    ]
+  },
+  {
+    "slug": "administracion-direccion",
+    "n": 28,
+    "lang": "es",
+    "correct": "a",
+    "text": "¿Sabrías qué gestiona el departamento de Habilitación – Mar Astillero?",
+    "options": [
+      "Se encarga de hacer todos los pagos que se realizan por anticipo de caja fija",
+      "Se encarga de gestionar el pago del material inventariable",
+      "Se encarga de pagar las matrículas de los estudiantes predoctorales"
+    ]
+  },
+  {
+    "slug": "administracion-direccion",
+    "n": 29,
+    "lang": "es",
+    "correct": "c",
+    "text": "Si alguien quiere presentarse a la convocatoria de un proyecto Nacional o Europeo y tiene dudas sobre qué gastos podría justificar:",
+    "options": [
+      "Debe preguntar a los encargados de las justificaciones europeas o nacionales – Christopher o José Ángel Burriel",
+      "Debe preguntar a gerencia – Joan Ricard",
+      "Debe mirarse las bases de la convocatoria"
+    ]
+  },
+  {
+    "slug": "administracion-direccion",
+    "n": 30,
+    "lang": "es",
+    "correct": "a",
+    "text": "¿Cómo se llaman las hojas de dedicación horaria que hay que rellenar para la justificación de los proyectos europeos?",
+    "options": [
+      "Timesheet",
+      "Albarán",
+      "Memoria"
+    ]
+  },
+  {
+    "slug": "administracion-direccion",
+    "n": 31,
+    "lang": "es",
+    "correct": "b",
+    "text": "¿Cómo se llama el portal de internet donde aparecen los datos de los proyectos europeos y se debe subir la justificación del proyecto?",
+    "options": [
+      "Justifica",
+      "EU Funding & Tenders Portal",
+      "SIGUE.CORP"
+    ]
+  },
+  {
+    "slug": "administracion-direccion",
+    "n": 32,
+    "lang": "es",
+    "correct": "a",
+    "text": "¿Quién tiene acceso al EU Funding & Tenders Portal?",
+    "options": [
+      "Gerencia (Joan Ricard), Dirección (David), el IP del proyecto y la persona que presenta la justificación (Christopher)",
+      "Todo el mundo puede entrar en el portal ya que es de libre acceso",
+      "Solamente el IP del proyecto"
+    ]
+  },
+  {
+    "slug": "administracion-direccion",
+    "n": 33,
+    "lang": "es",
+    "correct": "c",
+    "text": "¿A quién debería consultar en caso de dudas sobre la fecha de justificación de un proyecto nacional?",
+    "options": [
+      "Al gerente, Joan Ricard",
+      "No puedo consultar a nadie concretamente",
+      "Al departamento de justificaciones nacionales del ICMAB – José Ángel Burriel"
+    ]
+  },
+  {
+    "slug": "administracion-direccion",
+    "n": 34,
+    "lang": "es",
+    "correct": "a",
+    "text": "¿Quién tiene acceso a la web Justifica para subir la documentación de justificación de los proyectos de la AEI?",
+    "options": [
+      "Los IP, para la documentación de las justificaciones científico-técnicas y el departamento de justificaciones nacionales para la documentación de las justificaciones económicas, siempre y cuando sea el ICMAB el encargado de su gestión.",
+      "El gerente del ICMAB – Joan Ricard, siempre y cuando el ICMAB sea el encargado de su gestión",
+      "El director – David Amabilino, y los IPs del proyecto, siempre y cuando el ICMAB sea el encargado de su gestión"
+    ]
+  },
+  {
+    "slug": "administracion-direccion",
+    "n": 35,
+    "lang": "es",
+    "correct": "c",
+    "text": "¿Dónde se pueden consultar las bases de los informes científico-técnicos y económicos de los proyectos nacionales?",
+    "options": [
+      "Esta información la tiene que tener y conservar el IP del proyecto",
+      "No se pueden consultar",
+      "En la página de la AEI. Una simple consulta en Google, el número de la convocatoria y su año, nos ofrecerá el enlace a la página de la AEI donde está toda la información sobre la convocatoria del proyecto."
+    ]
+  },
+  {
+    "slug": "administracion-direccion",
+    "n": 36,
+    "lang": "es",
+    "correct": "b",
+    "text": "¿Quién sube el informe científico-técnico al aplicativo en los proyectos nacionales?",
+    "options": [
+      "El departamento de justificaciones nacionales – José Ángel Burriel",
+      "El IP. El departamento de justificaciones lo cierra, salvo que el coordinador del proyecto no sea el ICMAB o dependa de otros organismos del CSIC (p.e. el DPE para las ayudas predoctorales).",
+      "El gerente – Joan Ricard, siempre que el coordinador del proyecto sea del ICMAB"
+    ]
+  },
+  {
+    "slug": "administracion-direccion",
+    "n": 37,
+    "lang": "es",
+    "correct": "a",
+    "text": "¿Quién sube el informe económico al aplicativo en los proyectos nacionales?",
+    "options": [
+      "El departamento de justificaciones nacionales, siempre que el ICMAB sea coordinador del proyecto.",
+      "El IP del proyecto, siempre que el ICMAB sea coordinador del proyecto",
+      "No se sube ningún informe económico"
+    ]
+  },
+  {
+    "slug": "administracion-direccion",
+    "n": 38,
+    "lang": "es",
+    "correct": "c",
+    "text": "El apartado de datos económicos que incluye el informe científico-técnico que tiene que rellenar el IP, ¿puede no coincidir con el informe final que emite el departamento de justificaciones nacionales?",
+    "options": [
+      "No, nunca",
+      "Depende de quién lo haga",
+      "Sí, porque como pueden no coincidir en el tiempo es posible que haya algún cargo que todavía no apareciera reflejado en la cuenta cuando el IP hizo su justificación"
+    ]
+  },
+  {
+    "slug": "administracion-direccion",
+    "n": 39,
+    "lang": "es",
+    "correct": "b",
+    "text": "¿Hay algún documento útil y necesario para la gestión de un proyecto nacional?",
+    "options": [
+      "No, ninguno",
+      "Sí, cada convocatoria tiene sus bases y, en general, instrucciones para la gestión y la justificación del proyecto. Esta documentación la encontraremos en la web de la AEI. También puede consultarse a la Unidad de Proyectos Nacionales del CSIC y el departamento de justificaciones nacionales del ICMAB",
+      "Sí, cada cada convocatoria tiene sus bases y, en general, instrucciones para la gestión y la justificación del proyecto. Esta documentación la encontraremos en la web de la AEI"
+    ]
+  }
+]
