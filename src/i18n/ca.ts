@@ -44,6 +44,7 @@ export const ca = {
   'quiz.seeResults': 'Veure resultats',
   'quiz.correct': 'Correcte!',
   'quiz.incorrect': 'Incorrecta',
+  'quiz.tryAgain': 'Pots triar una altra resposta.',
   'quiz.timerLabel': 'Temps',
   'quiz.finalTime': 'Temps final',
   'quiz.answersLabel': 'Respostes',

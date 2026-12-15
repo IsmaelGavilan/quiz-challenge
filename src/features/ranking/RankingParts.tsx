@@ -47,7 +47,7 @@ export function Podium({ rows }: { rows: BoardRow[] }) {
               key={row.nickname}
               className={cx(
                 'motion-safe:transition-transform motion-safe:duration-500 rounded-3xl border border-white/10 px-4 py-5 text-center',
-                row.position === 1 ? 'bg-amber-300/15 sm:-translate-y-3' : row.position === 2 ? 'bg-slate-200/10' : 'bg-orange-400/10',
+                podiumPlaceClass(row.position),
               )}
             >
               <p className="text-sm font-bold tracking-[0.2em] text-amber-100 uppercase">{row.position}</p>
@@ -95,6 +95,12 @@ export function BoardTable({ rows, large = false }: { rows: BoardRow[]; large?: 
       </table>
     </div>
   );
+}
+
+export function podiumPlaceClass(position: number): string {
+  if (position === 1) return 'order-1 bg-amber-300/15 sm:order-2 sm:-translate-y-3';
+  if (position === 2) return 'order-2 bg-slate-200/10 sm:order-1';
+  return 'order-3 bg-orange-400/10';
 }
 
 function tone(position: number): string {

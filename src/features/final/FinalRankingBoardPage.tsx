@@ -10,6 +10,7 @@ import type { Locale } from '../../types/domain';
 import { cx } from '../../utils/cx';
 import { formatDuration } from '../../utils/timer';
 import { ConnectionBadge } from '../ranking/RankingBoardPage';
+import { podiumPlaceClass } from '../ranking/RankingParts';
 import { useFinalChannel } from './useFinalChannel';
 
 const LANGUAGE_OPTIONS: Array<{ locale: Locale; label: string; Flag: typeof FlagEs }> = [
@@ -125,7 +126,7 @@ export function FinalRankingBoardPage() {
                     key={row.nickname}
                     className={cx(
                       'rounded-3xl border border-white/10 px-4 py-5 text-center',
-                      row.position === 1 ? 'bg-amber-300/15 sm:-translate-y-3' : row.position === 2 ? 'bg-slate-200/10' : 'bg-orange-400/10',
+                      podiumPlaceClass(row.position),
                     )}
                   >
                     <p className="text-sm font-bold tracking-[0.2em] text-amber-100 uppercase">{row.position}</p>

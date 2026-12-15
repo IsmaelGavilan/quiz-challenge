@@ -44,6 +44,7 @@ export const en = {
   'quiz.seeResults': 'See results',
   'quiz.correct': 'Correct!',
   'quiz.incorrect': 'Incorrect',
+  'quiz.tryAgain': 'You can choose another answer.',
   'quiz.timerLabel': 'Time',
   'quiz.finalTime': 'Final time',
   'quiz.answersLabel': 'Answers',

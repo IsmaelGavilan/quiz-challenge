@@ -73,10 +73,10 @@ export function QuizPage() {
   const total = player.session.totalQuestions;
   const current = player.session.currentQuestionIndex + 1;
   const isLast = player.session.currentQuestionIndex >= total - 1;
-  const locked = revealed !== null || pending;
+  const locked = pending || revealed?.isCorrect === true;
 
   async function choose(optionId: OptionId) {
-    if (!question || revealed || pending) return;
+    if (!question || pending || revealed?.isCorrect) return;
     setPending(true);
     setActionError(null);
     const result = await answerPlayer(question.id, optionId);
@@ -159,6 +159,7 @@ export function QuizPage() {
                 {revealed.isCorrect ? t('quiz.correct') : t('quiz.incorrect')}
               </p>
             ) : null}
+            {revealed && !revealed.isCorrect ? <p className="text-sm text-slate-300">{t('quiz.tryAgain')}</p> : null}
             {actionError ? <p className="text-sm text-rose-200">{actionError}</p> : null}
           </div>
           <ProgressBar value={player.session.answeredCount} max={total} label={t('quiz.answersLabel')} />

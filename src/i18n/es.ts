@@ -42,6 +42,7 @@ export const es = {
   'quiz.seeResults': 'Ver resultados',
   'quiz.correct': '¡Correcto!',
   'quiz.incorrect': 'Incorrecta',
+  'quiz.tryAgain': 'Puedes elegir otra respuesta.',
   'quiz.timerLabel': 'Tiempo',
   'quiz.finalTime': 'Tiempo final',
   'quiz.answersLabel': 'Respuestas',

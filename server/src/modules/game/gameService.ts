@@ -133,7 +133,34 @@ export async function answerQuestion(
     const existing = session.answers.find((item) => item.questionId === questionId) ?? null;
     if (existing) {
       if (existing.selectedOptionId === optionId) return readPlayerState(participantId, tx);
-      throw new AppError(409, 'ALREADY_ANSWERED', 'Esa pregunta ya tiene respuesta.');
+      if (existing.isCorrect) throw new AppError(409, 'ALREADY_ANSWERED', 'Esa pregunta ya tiene respuesta.');
+      if (session.status !== 'IN_PROGRESS' && session.status !== 'COMPLETED') {
+        throw new AppError(409, 'QUESTION_NOT_ACTIVE', 'Esa pregunta no está activa.');
+      }
+      if (!current || current.questionId !== questionId) {
+        throw new AppError(409, 'QUESTION_NOT_ACTIVE', 'Esa pregunta no está activa.');
+      }
+      assertQualifyingActive(session.event.status);
+      const now = currentClock().now();
+      const isCorrect = current.correctOptionId === optionId;
+      await tx.playerAnswer.update({
+        where: { id: existing.id },
+        data: { selectedOptionId: optionId, isCorrect, answeredAt: now },
+      });
+      if (session.status === 'COMPLETED' && session.startedAt) {
+        const correctAnswers = session.answers.filter((item) => (item.questionId === questionId ? isCorrect : item.isCorrect)).length;
+        await tx.gameSession.update({ where: { id: session.id }, data: { finishedAt: now } });
+        await tx.gameResult.update({
+          where: { sessionId: session.id },
+          data: {
+            correctAnswers,
+            incorrectAnswers: session.answers.length - correctAnswers,
+            durationMs: Math.max(0, now.getTime() - session.startedAt.getTime()),
+            completedAt: now,
+          },
+        });
+      }
+      return readPlayerState(participantId, tx);
     }
     if (session.status === 'COMPLETED') {
       throw new AppError(409, 'ALREADY_COMPLETED', 'La clasificatoria ya está completada.');

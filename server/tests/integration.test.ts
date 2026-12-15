@@ -271,19 +271,26 @@ test('guarda la respuesta, rechaza otra distinta y no acepta una pregunta ajena'
   const option = anaState.question.options[0].id as string;
   const other = anaState.question.options[1].id as string;
 
-  const saved = await answer(ana.cookie, anaState.question.id, option, { isCorrect: true, durationMs: 1 });
+  const stored = await prisma.sessionQuestion.findFirstOrThrow({ where: { questionId: anaState.question.id } });
+  const wrong = (anaState.question.options as Array<{ id: string }>).find((item) => item.id !== stored.correctOptionId)?.id;
+  const saved = await answer(ana.cookie, anaState.question.id, wrong ?? option);
   expect(saved.statusCode).toBe(200);
-  expect(saved.json().revealed.selectedOptionId).toBe(option);
+  expect(saved.json().revealed.isCorrect).toBe(false);
   expect(keysOf(saved.json()).has('correctOptionId')).toBe(true);
 
-  const repeated = await answer(ana.cookie, anaState.question.id, option);
+  const repeated = await answer(ana.cookie, anaState.question.id, wrong ?? option);
   expect(repeated.statusCode).toBe(200);
-  expect(repeated.json().revealed.isCorrect).toBe(saved.json().revealed.isCorrect);
+  expect(repeated.json().revealed.selectedOptionId).toBe(wrong ?? option);
   expect(await prisma.playerAnswer.count()).toBe(1);
 
-  const changed = await answer(ana.cookie, anaState.question.id, other);
-  expect(changed.statusCode).toBe(409);
-  expect(changed.json().error.code).toBe('ALREADY_ANSWERED');
+  const changed = await answer(ana.cookie, anaState.question.id, stored.correctOptionId);
+  expect(changed.statusCode).toBe(200);
+  expect(changed.json().revealed.isCorrect).toBe(true);
+  expect(changed.json().revealed.selectedOptionId).toBe(stored.correctOptionId);
+
+  const locked = await answer(ana.cookie, anaState.question.id, wrong ?? other);
+  expect(locked.statusCode).toBe(409);
+  expect(locked.json().error.code).toBe('ALREADY_ANSWERED');
   expect(await prisma.playerAnswer.count()).toBe(1);
 
   const anaRows = await prisma.sessionQuestion.findMany({

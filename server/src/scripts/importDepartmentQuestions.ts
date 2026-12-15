@@ -118,13 +118,30 @@ async function main() {
   });
   const categoryBySlug = new Map(categories.map((category) => [category.slug, category]));
 
+  let refreshed = false;
   await prisma.$transaction(async (tx) => {
     const ids = source.map((item) => `q-icmab-${item.slug}-${String(item.n).padStart(2, '0')}`);
     const linked = await tx.sessionQuestion.count({ where: { questionId: { in: ids } } });
     const answered = await tx.playerAnswer.count({ where: { questionId: { in: ids } } });
     const snapshotted = await tx.finalQuestion.count({ where: { originalQuestionId: { in: ids } } });
     if (linked > 0 || answered > 0 || snapshotted > 0) {
-      throw new Error('Hay partidas que ya usan estas preguntas. No las vuelvo a cargar.');
+      for (const item of source) {
+        const id = `q-icmab-${item.slug}-${String(item.n).padStart(2, '0')}`;
+        const extra = extras.get(item.slug)?.[item.n - 1];
+        if (!extra) throw new Error(`No encuentro el departamento ${item.slug} ${item.n}`);
+        for (const copy of copies(item, extra)) {
+          await tx.questionTranslation.update({
+            where: { questionId_language: { questionId: id, language: copy.language } },
+            data: { text: copy.text, optionA: copy.optionA, optionB: copy.optionB, optionC: copy.optionC },
+          });
+          await tx.finalQuestionTranslation.updateMany({
+            where: { language: copy.language, finalQuestion: { originalQuestionId: id } },
+            data: { text: copy.text, optionA: copy.optionA, optionB: copy.optionB, optionC: copy.optionC },
+          });
+        }
+      }
+      refreshed = true;
+      return;
     }
     const round = await tx.finalRound.findUnique({ where: { eventId: EVENT_ID } });
     if (round && round.status !== 'NOT_READY' && round.status !== 'READY') {
@@ -161,6 +178,10 @@ async function main() {
       })),
     });
   }, { timeout: 120_000 });
+  if (refreshed) {
+    console.log('Las partidas se quedan. He actualizado las traducciones.');
+    return;
+  }
   console.log(`Final preparada con ${FINAL_QUESTION_IDS.length} preguntas.`);
 
   const counts = await prisma.question.groupBy({
