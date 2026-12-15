@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Prepara un Ubuntu de Lightsail (4 GB) para servir Quiz Challenge.
 # Uso, dentro del proyecto:
-#   sudo bash deploy/setup-ubuntu.sh quiz.tudominio.es
+#   sudo bash deploy/setup-ubuntu.sh
+#   sudo bash deploy/setup-ubuntu.sh quizmab.com
 set -euo pipefail
 
 if [[ "${EUID}" -ne 0 ]]; then
@@ -9,12 +10,12 @@ if [[ "${EUID}" -ne 0 ]]; then
   exit 1
 fi
 
-DOMAIN="${1:-}"
+DOMAIN="${1:-quizmab.com}"
 DOMAIN="${DOMAIN#https://}"
 DOMAIN="${DOMAIN#http://}"
 DOMAIN="${DOMAIN%/}"
 if [[ ! "$DOMAIN" =~ ^[A-Za-z0-9.-]+\.[A-Za-z]{2,}$ ]]; then
-  echo "Uso: sudo bash deploy/setup-ubuntu.sh quiz.tudominio.es"
+  echo "Uso: sudo bash deploy/setup-ubuntu.sh quizmab.com"
   exit 1
 fi
 

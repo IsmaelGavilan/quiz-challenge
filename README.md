@@ -161,7 +161,7 @@ La máquina es Ubuntu 24.04, con la aplicación y PostgreSQL 16 en el mismo serv
 En la instancia, con el dominio ya apuntando a su IP:
 
 ```bash
-sudo bash deploy/setup-ubuntu.sh quiz.tudominio.es
+sudo bash deploy/setup-ubuntu.sh quizmab.com
 ```
 
 El script instala Node.js 22, PostgreSQL 16 y Nginx, genera secretos nuevos, aplica las migraciones, carga las preguntas y deja la clasificatoria cerrada. El administrador se crea después, una sola vez, con `npm run admin:init` dentro de `server`. En el panel de Lightsail hay que abrir los puertos 80 y 443. `TRUSTED_PROXIES` queda en `127.0.0.1,::1`.
