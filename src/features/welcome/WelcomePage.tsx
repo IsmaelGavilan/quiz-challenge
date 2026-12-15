@@ -42,7 +42,7 @@ export function WelcomePage() {
                 {t('admin.competition.qualifying')}
               </p>
             ) : null}
-            <h1 className="mt-3 text-5xl font-extrabold tracking-tight text-white">Quiz Challenge</h1>
+            <h1 className="mt-3 text-5xl font-extrabold tracking-tight text-white">quizmab</h1>
             <p className="mx-auto mt-4 max-w-sm text-lg leading-relaxed text-slate-300">
               {locale
                 ? t('welcome.subtitle')

@@ -94,10 +94,10 @@ async function main() {
   }
   await prisma.event.upsert({
     where: { id: EVENT_ID },
-    update: {},
+    update: { name: 'quizmab' },
     create: {
       id: EVENT_ID,
-      name: 'Quiz Challenge',
+      name: 'quizmab',
       description: '',
       status: 'REGISTRATION_OPEN',
       numberOfQuestions: QUALIFYING_QUESTION_COUNT,

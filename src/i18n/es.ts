@@ -205,7 +205,7 @@ export const es = {
   'admin.final.item6': 'Al terminar se proclamará un único ganador.',
 
   'ranking.liveKicker': 'Clasificación',
-  'ranking.liveTitle': 'Quiz Challenge',
+  'ranking.liveTitle': 'quizmab',
   'ranking.liveSubtitle': 'Más aciertos arriba. Si empatan, queda por encima quien lleva menos tiempo.',
   'ranking.backAdmin': 'Volver al panel',
   'ranking.connected': 'En directo',

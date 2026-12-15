@@ -207,7 +207,7 @@ export const ca = {
   'admin.final.item6': 'En acabar es proclamarà un únic guanyador.',
 
   'ranking.liveKicker': 'Classificació',
-  'ranking.liveTitle': 'Quiz Challenge',
+  'ranking.liveTitle': 'quizmab',
   'ranking.liveSubtitle': 'Més encerts a dalt. Si empaten, queda per sobre qui porta menys temps.',
   'ranking.backAdmin': 'Tornar al tauler',
   'ranking.connected': 'En directe',

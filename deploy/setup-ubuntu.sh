@@ -88,6 +88,7 @@ else
   echo "server/.env ya existe. Mantengo la base y los secretos."
 fi
 
+cd "$TARGET"
 sudo -u quizapp npm ci --prefix "$TARGET"
 sudo -u quizapp npm run build --prefix "$TARGET"
 sudo -u quizapp npm ci --prefix "$TARGET/server"

@@ -107,7 +107,7 @@ export function QuizPage() {
         <div className="flex min-w-0 items-center gap-3">
           <Logo size={40} />
           <div className="min-w-0">
-            <p className="truncate text-sm font-semibold text-slate-300">Quiz Challenge</p>
+            <p className="truncate text-sm font-semibold text-slate-300">quizmab</p>
             <p className="truncate text-lg font-bold">{player.participant.nickname}</p>
           </div>
         </div>

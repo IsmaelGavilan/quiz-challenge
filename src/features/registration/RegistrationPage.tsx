@@ -203,7 +203,7 @@ function PlayerHeading() {
   return (
     <div className="flex items-center gap-3">
       <Logo size={42} />
-      <p className="text-xl font-extrabold tracking-tight">Quiz Challenge</p>
+      <p className="text-xl font-extrabold tracking-tight">quizmab</p>
     </div>
   );
 }

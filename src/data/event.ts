@@ -6,7 +6,7 @@ import type { Event } from '../types/domain';
  */
 export const CURRENT_EVENT: Event = {
   id: 'event-demo-2026',
-  name: 'Quiz Challenge',
+  name: 'quizmab',
   status: 'qualifying',
   qualifyingQuestionCount: 20,
   qualifyingBankSize: 200,

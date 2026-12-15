@@ -61,7 +61,7 @@ function AdminShell() {
         <div className="flex items-center gap-3 px-4 py-4">
           <Logo size={36} />
           <div>
-            <p className="font-extrabold tracking-tight">Quiz Challenge</p>
+            <p className="font-extrabold tracking-tight">quizmab</p>
             <p className="text-xs text-slate-400">{profile.username}</p>
             <p className="text-xs text-violet-200">{t(ROLE_KEY[profile.role])}</p>
           </div>

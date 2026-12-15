@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { FINAL_QUESTION_COUNT, type FinalRankingRow } from '../../../shared/final';
 import { useAppState } from '../../app/AppState';
 import { Button } from '../../components/Button';
+import { Logo } from '../../components/Logo';
 import { FlagCa, FlagEs, FlagUk } from '../../components/Flags';
 import { useLabels } from '../../hooks/useLabels';
 import type { Locale } from '../../types/domain';
@@ -49,6 +50,7 @@ export function FinalRankingBoardPage() {
           <div>
             <p className="text-xs font-semibold tracking-[0.22em] text-amber-200 uppercase">{t('final.ranking')}</p>
             <div className="mt-2 flex flex-wrap items-center gap-3">
+              <Logo size={56} />
               <h1 className="text-4xl font-extrabold tracking-tight sm:text-6xl">{t('final.liveTitle')}</h1>
               <ConnectionBadge connection={connection} />
             </div>

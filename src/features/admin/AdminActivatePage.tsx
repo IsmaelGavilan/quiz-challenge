@@ -35,7 +35,7 @@ export function AdminActivatePage() {
     <Screen>
       <div className="flex items-center gap-3">
         <Logo size={42} />
-        <p className="text-xl font-extrabold tracking-tight">Quiz Challenge</p>
+        <p className="text-xl font-extrabold tracking-tight">quizmab</p>
       </div>
       <Card className="mt-8">
         <h1 className="text-3xl font-extrabold tracking-tight">{t('admin.activate.title')}</h1>

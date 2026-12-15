@@ -207,7 +207,7 @@ export const en = {
   'admin.final.item6': 'A single winner will be announced at the end.',
 
   'ranking.liveKicker': 'Leaderboard',
-  'ranking.liveTitle': 'Quiz Challenge',
+  'ranking.liveTitle': 'quizmab',
   'ranking.liveSubtitle': 'More correct answers rank higher. A tie goes to whoever has used less time.',
   'ranking.backAdmin': 'Back to the panel',
   'ranking.connected': 'Live',

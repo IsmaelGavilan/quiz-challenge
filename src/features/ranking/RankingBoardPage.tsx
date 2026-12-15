@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { RANKING_BOARD_SIZE } from '../../../shared/ranking';
 import { useAppState } from '../../app/AppState';
 import { Button } from '../../components/Button';
+import { Logo } from '../../components/Logo';
 import { FlagCa, FlagEs, FlagUk } from '../../components/Flags';
 import type { Locale } from '../../types/domain';
 import { cx } from '../../utils/cx';
@@ -48,6 +49,7 @@ export function RankingBoardPage() {
           <div>
             <p className="text-xs font-semibold tracking-[0.22em] text-amber-200 uppercase">{t('ranking.liveKicker')}</p>
             <div className="mt-2 flex flex-wrap items-center gap-3">
+              <Logo size={56} />
               <h1 className="text-4xl font-extrabold tracking-tight sm:text-6xl">{t('ranking.liveTitle')}</h1>
               <ConnectionBadge connection={connection} />
             </div>

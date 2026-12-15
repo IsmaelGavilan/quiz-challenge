@@ -38,7 +38,7 @@ export function ResultsPage() {
         <div className="rise-in">
           <div className="mb-6 flex items-center gap-3">
             <Logo size={42} />
-            <p className="text-xl font-extrabold">Quiz Challenge</p>
+            <p className="text-xl font-extrabold">quizmab</p>
           </div>
           <Card className="text-center">
             <p className="text-xs font-semibold tracking-[0.22em] text-emerald-200 uppercase">
