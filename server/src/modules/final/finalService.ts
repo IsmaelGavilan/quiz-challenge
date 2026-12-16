@@ -25,6 +25,7 @@ import { getCurrentEvent } from '../events/eventService.js';
 import { isPlayableQuestion } from '../questions/questionRules.js';
 import { compareCompleted } from '../realtime/rankingService.js';
 import { currentClock } from '../game/playerState.js';
+import { scheduleRankingRefresh } from '../realtime/rankingPublisher.js';
 import { emitFinal } from './finalPublisher.js';
 import { connectedFinalistIds } from './finalPresence.js';
 
@@ -442,6 +443,104 @@ export async function reconcileActiveFinals(): Promise<void> {
     select: { eventId: true },
   });
   for (const round of rounds) await reconcileEvent(round.eventId);
+}
+
+export async function resetEntireGame(input: { eventId: string; actorId: string; ip: string }): Promise<void> {
+  const existing = await prisma.event.findUnique({ where: { id: input.eventId }, select: { id: true } });
+  if (!existing) throw new AppError(404, 'NOT_FOUND', 'No existe ese evento.');
+  await prisma.$transaction(
+    async (tx) => {
+      const roundId = await lockRound(tx, input.eventId);
+      await tx.$queryRaw`SELECT id FROM "Event" WHERE id = ${input.eventId} FOR UPDATE`;
+      const removed = await tx.participant.deleteMany({ where: { eventId: input.eventId } });
+      if (roundId) {
+        await tx.finalQuestion.deleteMany({ where: { finalRoundId: roundId } });
+        await tx.finalRound.update({
+          where: { id: roundId },
+          data: {
+            status: 'NOT_READY',
+            currentQuestionIndex: -1,
+            countdownStartsAt: null,
+            countdownEndsAt: null,
+            startedAt: null,
+            finishedAt: null,
+            preparedAt: null,
+            version: { increment: 1 },
+          },
+        });
+      }
+      await tx.event.update({ where: { id: input.eventId }, data: { status: 'REGISTRATION_OPEN' } });
+      await writeAudit(tx, {
+        adminUserId: input.actorId,
+        eventId: input.eventId,
+        action: 'GAME_RESET',
+        entityType: 'Event',
+        entityId: input.eventId,
+        ip: input.ip,
+        metadata: { participantsRemoved: removed.count },
+      });
+    },
+    { timeout: 30_000 },
+  );
+  scheduleRankingRefresh(input.eventId);
+  await publish(input.eventId);
+}
+
+export async function resetFinalKeepParticipants(input: { eventId: string; actorId: string; ip: string }): Promise<FinalAdminView> {
+  const existing = await prisma.event.findUnique({ where: { id: input.eventId }, select: { id: true } });
+  if (!existing) throw new AppError(404, 'NOT_FOUND', 'No existe ese evento.');
+  await prisma.$transaction(
+    async (tx) => {
+      const roundId = await lockRound(tx, input.eventId);
+      const rows = await tx.$queryRaw<Array<{ status: string }>>`
+        SELECT status::text AS status FROM "Event" WHERE id = ${input.eventId} FOR UPDATE
+      `;
+      const eventStatus = rows[0]?.status;
+      if (!eventStatus) throw new AppError(404, 'NOT_FOUND', 'No existe ese evento.');
+      if (roundId) {
+        await tx.finalResult.deleteMany({ where: { finalRoundId: roundId } });
+        await tx.finalAnswer.deleteMany({ where: { finalQuestion: { finalRoundId: roundId } } });
+        await tx.finalQuestion.updateMany({
+          where: { finalRoundId: roundId },
+          data: { openedAt: null, closesAt: null, closedAt: null },
+        });
+        const [finalists, questions] = await Promise.all([
+          tx.finalParticipant.count({ where: { finalRoundId: roundId } }),
+          tx.finalQuestion.count({ where: { finalRoundId: roundId } }),
+        ]);
+        const status: FinalStatus =
+          finalists > 0 && questions === FINAL_QUESTION_COUNT ? 'WAITING' : finalists > 0 ? 'READY' : 'NOT_READY';
+        await tx.finalRound.update({
+          where: { id: roundId },
+          data: {
+            status,
+            currentQuestionIndex: -1,
+            countdownStartsAt: null,
+            countdownEndsAt: null,
+            startedAt: null,
+            finishedAt: null,
+            preparedAt: status === 'WAITING' ? undefined : null,
+            version: { increment: 1 },
+          },
+        });
+      }
+      if (eventStatus === 'FINAL_ACTIVE' || eventStatus === 'COMPLETED') {
+        await tx.event.update({ where: { id: input.eventId }, data: { status: 'QUALIFYING_CLOSED' } });
+      }
+      await writeAudit(tx, {
+        adminUserId: input.actorId,
+        eventId: input.eventId,
+        action: 'FINAL_RESET',
+        entityType: 'FinalRound',
+        entityId: roundId,
+        ip: input.ip,
+      });
+    },
+    { timeout: 30_000 },
+  );
+  scheduleRankingRefresh(input.eventId);
+  await publish(input.eventId);
+  return adminView(input.eventId);
 }
 
 export async function syncFinalAfterParticipantDeleted(eventId: string): Promise<void> {

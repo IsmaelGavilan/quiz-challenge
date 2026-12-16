@@ -338,6 +338,19 @@ export const ca = {
   'admin.events.playable': 'Ara es pot jugar. Tanca-la per aturar les proves.',
   'admin.events.paused': 'Ara no es pot jugar. Obre-la quan vulguis fer proves.',
   'admin.events.locked': 'No es pot canviar el nombre de preguntes perquè ja hi ha partides començades.',
+  'admin.events.resetTitle': 'Reiniciar',
+  'admin.events.resetGame': 'Reiniciar el joc sencer',
+  'admin.events.resetGameNote':
+    'Esborra tots els participants, les partides, la classificació i el progrés de la final. Les preguntes i les 10 escollides per a la final es queden. El registre torna a obrir-se.',
+  'admin.events.resetGameConfirm':
+    'Vols reiniciar el joc sencer? S’esborren tots els participants, les partides i la final. No es pot desfer.',
+  'admin.events.resetGameDone': 'Joc reiniciat. El registre està obert. Obre la classificatòria quan vulguis que es jugui.',
+  'admin.events.resetFinal': 'Reiniciar només la final',
+  'admin.events.resetFinalNote':
+    'Es queden els participants, les partides i la classificació. S’esborren les respostes de la final. Els mateixos finalistes i les mateixes preguntes queden a punt per iniciar-la una altra vegada.',
+  'admin.events.resetFinalConfirm':
+    'Vols reiniciar només la final? Els participants i la classificatòria es queden. Les respostes d’aquesta final desapareixen.',
+  'admin.events.resetFinalDone': 'Final reiniciada. Si la classificatòria segueix oberta, tanca-la i prem Iniciar final.',
   'admin.users.title': 'Administradors',
   'admin.users.create': 'Crear administrador',
   'admin.users.lastLogin': 'Darrer accés',

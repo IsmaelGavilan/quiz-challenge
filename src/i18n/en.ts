@@ -338,6 +338,19 @@ export const en = {
   'admin.events.playable': 'People can play now. Close it to stop the tests.',
   'admin.events.paused': 'People cannot play now. Open it when you want to run tests.',
   'admin.events.locked': 'The number of questions cannot change because games have already started.',
+  'admin.events.resetTitle': 'Reset',
+  'admin.events.resetGame': 'Reset the whole game',
+  'admin.events.resetGameNote':
+    'Deletes every participant, their games, the ranking and the final progress. The questions and the 10 chosen for the final stay. Registration opens again.',
+  'admin.events.resetGameConfirm':
+    'Reset the whole game? Every participant, game and the final are deleted. This cannot be undone.',
+  'admin.events.resetGameDone': 'Game reset. Registration is open. Open qualifying when you want people to play.',
+  'admin.events.resetFinal': 'Reset only the final',
+  'admin.events.resetFinalNote':
+    'Participants, their games and the ranking stay. Final answers are deleted. The same finalists and the same questions are ready to start again.',
+  'admin.events.resetFinalConfirm':
+    'Reset only the final? Participants and qualifying stay. This final’s answers disappear.',
+  'admin.events.resetFinalDone': 'Final reset. If qualifying is still open, close it and press Start final.',
   'admin.users.title': 'Administrators',
   'admin.users.create': 'Create administrator',
   'admin.users.lastLogin': 'Last sign-in',

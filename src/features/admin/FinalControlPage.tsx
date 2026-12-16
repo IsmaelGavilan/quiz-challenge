@@ -87,7 +87,9 @@ export function FinalControlPage() {
         <Button disabled={pending || !view?.controls.showResults} variant="secondary" onClick={() => void run('/api/v1/admin/final/results', {})}>{t('admin.final.results')}</Button>
         <Button disabled={pending || !view?.controls.next} variant="secondary" onClick={() => void run('/api/v1/admin/final/next', {})}>{t('admin.final.next')}</Button>
         <Button disabled={pending || !view?.controls.finish} variant="danger" onClick={() => void run('/api/v1/admin/final/finish', {}, t('admin.final.confirmFinish'))}>{t('admin.final.finish')}</Button>
+        <Button disabled={pending || !view} variant="danger" data-testid="reset-final" onClick={() => void run(`/api/v1/admin/events/${view?.snapshot.eventId}/reset-final`, {}, t('admin.events.resetFinalConfirm'))}>{t('admin.events.resetFinal')}</Button>
       </div>
+      <p className="max-w-3xl text-sm text-slate-300">{t('admin.events.resetFinalNote')}</p>
       {snapshot?.ranking ? <FinalRankingList rows={snapshot.ranking} /> : null}
       {snapshot?.outcome ? (
         <p data-testid="final-outcome" className="text-2xl font-extrabold">

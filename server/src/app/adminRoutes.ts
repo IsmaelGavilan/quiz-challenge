@@ -36,6 +36,8 @@ import {
   prepareFinal,
   proposeFinalists,
   readAdminFinal,
+  resetEntireGame,
+  resetFinalKeepParticipants,
   showFinalResults,
   startFinal,
 } from '../modules/final/finalService.js';
@@ -331,6 +333,21 @@ export async function registerAdminRoutes(app: FastifyInstance): Promise<void> {
       request.body,
     );
     return transitionEvent({ eventId: params.id, to: body.to, actorId: actor.id, ip: clientIp(request) });
+  });
+
+  app.post('/api/v1/admin/events/:id/reset-game', async (request) => {
+    const actor = await requireAdmin(request);
+    assertPermission(actor, 'events.transition');
+    const params = parse(z.object({ id: z.string().min(1) }), request.params);
+    await resetEntireGame({ eventId: params.id, actorId: actor.id, ip: clientIp(request) });
+    return getEventAdmin(params.id);
+  });
+
+  app.post('/api/v1/admin/events/:id/reset-final', async (request) => {
+    const actor = await requireAdmin(request);
+    assertPermission(actor, 'final.control');
+    const params = parse(z.object({ id: z.string().min(1) }), request.params);
+    return resetFinalKeepParticipants({ eventId: params.id, actorId: actor.id, ip: clientIp(request) });
   });
 
   app.get('/api/v1/admin/audit-logs', async (request) => {

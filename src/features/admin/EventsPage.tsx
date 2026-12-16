@@ -38,6 +38,7 @@ export function EventsPage() {
   const [event, setEvent] = useState<EventAdmin | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [pending, setPending] = useState(false);
 
   function load() {
     void api<EventAdmin[]>('/api/v1/admin/events').then((rows) => setEvent(rows[0] ?? null));
@@ -80,6 +81,38 @@ export function EventsPage() {
     setNotice(t('admin.saved'));
   }
 
+  async function resetGame() {
+    if (!event || pending) return;
+    if (!window.confirm(t('admin.events.resetGameConfirm'))) return;
+    setPending(true);
+    setError(null);
+    try {
+      setEvent(await api<EventAdmin>(`/api/v1/admin/events/${event.id}/reset-game`, { method: 'POST', body: {} }));
+      setNotice(t('admin.events.resetGameDone'));
+    } catch {
+      setError(t('admin.error'));
+    } finally {
+      setPending(false);
+    }
+  }
+
+  async function resetFinal() {
+    if (!event || pending) return;
+    if (!window.confirm(t('admin.events.resetFinalConfirm'))) return;
+    setPending(true);
+    setError(null);
+    try {
+      await api(`/api/v1/admin/events/${event.id}/reset-final`, { method: 'POST', body: {} });
+      const rows = await api<EventAdmin[]>('/api/v1/admin/events');
+      setEvent(rows[0] ?? null);
+      setNotice(t('admin.events.resetFinalDone'));
+    } catch {
+      setError(t('admin.error'));
+    } finally {
+      setPending(false);
+    }
+  }
+
   if (!event) return <p className="text-slate-300">{t('common.loading')}</p>;
 
   return (
@@ -104,6 +137,19 @@ export function EventsPage() {
       {event.status === 'QUALIFYING_CLOSED' ? <p className="text-sm text-amber-100">{t('admin.events.paused')}</p> : null}
       {superAdmin && event.nextStatus ? (
         <Button type="button" variant="secondary" className="w-fit" onClick={() => void transition()}>{t(NEXT_LABEL[event.nextStatus])}</Button>
+      ) : null}
+      {superAdmin ? (
+        <section className="grid gap-3 rounded-2xl border border-rose-300/30 p-4">
+          <h2 className="text-lg font-bold">{t('admin.events.resetTitle')}</h2>
+          <p className="max-w-3xl text-sm text-slate-300">{t('admin.events.resetGameNote')}</p>
+          <Button type="button" variant="danger" className="w-fit" disabled={pending} data-testid="reset-game" onClick={() => void resetGame()}>
+            {t('admin.events.resetGame')}
+          </Button>
+          <p className="max-w-3xl text-sm text-slate-300">{t('admin.events.resetFinalNote')}</p>
+          <Button type="button" variant="secondary" className="w-fit" disabled={pending} data-testid="reset-final" onClick={() => void resetFinal()}>
+            {t('admin.events.resetFinal')}
+          </Button>
+        </section>
       ) : null}
     </div>
   );

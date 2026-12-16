@@ -336,6 +336,19 @@ export const es = {
   'admin.events.playable': 'Ahora se puede jugar. Ciérrala para parar las pruebas.',
   'admin.events.paused': 'Ahora no se puede jugar. Ábrela cuando quieras hacer pruebas.',
   'admin.events.locked': 'No se puede cambiar el número de preguntas porque ya hay partidas empezadas.',
+  'admin.events.resetTitle': 'Reiniciar',
+  'admin.events.resetGame': 'Reiniciar el juego entero',
+  'admin.events.resetGameNote':
+    'Borra a todos los participantes, sus partidas, la clasificación y el progreso de la final. Las preguntas y las 10 elegidas para la final se quedan. El registro vuelve a abrirse.',
+  'admin.events.resetGameConfirm':
+    '¿Reiniciar el juego entero? Se borran todos los participantes, las partidas y la final. No se puede deshacer.',
+  'admin.events.resetGameDone': 'Juego reiniciado. El registro está abierto. Abre la clasificatoria cuando quieras que se juegue.',
+  'admin.events.resetFinal': 'Reiniciar solo la final',
+  'admin.events.resetFinalNote':
+    'Se quedan los participantes, sus partidas y la clasificación. Se borran las respuestas de la final. Los mismos finalistas y las mismas preguntas quedan listos para iniciarla otra vez.',
+  'admin.events.resetFinalConfirm':
+    '¿Reiniciar solo la final? Los participantes y la clasificatoria se quedan. Las respuestas de esta final desaparecen.',
+  'admin.events.resetFinalDone': 'Final reiniciada. Si la clasificatoria sigue abierta, ciérrala y pulsa Iniciar final.',
   'admin.users.title': 'Administradores',
   'admin.users.create': 'Crear administrador',
   'admin.users.lastLogin': 'Último acceso',
