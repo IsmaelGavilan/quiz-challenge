@@ -241,30 +241,6 @@
   },
   {
     "slug": "servicios-generales",
-    "n": 12,
-    "lang": "es",
-    "correct": "a",
-    "text": "Para instalar Office 2019, además de hacer la solicitud en la intranet, ¿qué paso previo crítico se menciona en la documentación?",
-    "options": [
-      "Desinstalar todas las versiones previas de Office del equipo",
-      "Formatear el disco duro del ordenador",
-      "Apagar el ordenador durante 24 horas antes de instalar"
-    ]
-  },
-  {
-    "slug": "servicios-generales",
-    "n": 13,
-    "lang": "es",
-    "correct": "b",
-    "text": "Durante la instalación de Office 2019, ¿qué comando se debe ejecutar en la consola de comandos (cmd) una vez descomprimido el archivo?",
-    "options": [
-      "install.exe /quiet",
-      "setup /configure configuration.xml",
-      "office2019 /install /acceptLicense"
-    ]
-  },
-  {
-    "slug": "servicios-generales",
     "n": 14,
     "lang": "es",
     "correct": "b",
@@ -273,18 +249,6 @@
       "Permite solicitar vacaciones y ver la nómina",
       "Permite iniciar sesión en el ordenador, acceder al correo ICMAB, intranet ICMAB y unidades de red (HOME)",
       "Únicamente sirve para acceder a la red Wi-Fi Eduroam"
-    ]
-  },
-  {
-    "slug": "servicios-generales",
-    "n": 15,
-    "lang": "es",
-    "correct": "b",
-    "text": "Si tienes registradas tus huellas dactilares, ¿qué aplicación web se habilita para tu cuenta de dominio?",
-    "options": [
-      "La aplicación de compras",
-      "La aplicación Presencia (para ver fichajes y solicitar permisos)",
-      "El sistema de gestión de tickets"
     ]
   },
   {
@@ -441,18 +405,6 @@
       "Nada, hay que esperar a que expire la cuenta",
       "Haber anotado o impreso los códigos de un solo uso (One-use Codes) disponibles en las preferencias de la cuenta",
       "Eliminar la cuenta y crear una nueva"
-    ]
-  },
-  {
-    "slug": "servicios-generales",
-    "n": 29,
-    "lang": "es",
-    "correct": "a",
-    "text": "¿Qué servidor SMTP se debe configurar para enviar correos desde una cuenta CSIC externa en Zimbra?",
-    "options": [
-      "smtpin.csic.es",
-      "correo.csic.es",
-      "mail.icmab.es"
     ]
   },
   {

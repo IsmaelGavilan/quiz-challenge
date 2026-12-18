@@ -11,6 +11,13 @@ const dataDir = resolve(root, 'server/prisma/data');
 const EVENT_ID = 'event-demo-2026';
 const FINAL_IN_PROGRESS = new Set(['COUNTDOWN', 'QUESTION_ACTIVE', 'QUESTION_CLOSED', 'BETWEEN_QUESTIONS']);
 
+const RETIRED_QUESTION_IDS = [
+  'q-icmab-servicios-generales-12',
+  'q-icmab-servicios-generales-13',
+  'q-icmab-servicios-generales-15',
+  'q-icmab-servicios-generales-29',
+];
+
 const FINAL_QUESTION_IDS = [
   'q-icmab-administracion-direccion-08',
   'q-icmab-administracion-direccion-28',
@@ -120,15 +127,25 @@ async function main() {
   const categoryBySlug = new Map(categories.map((category) => [category.slug, category]));
 
   let refreshed = false;
+  const extraAt = new Map<string, number>();
+  const orderedExtras = source.map((item) => {
+    const index = extraAt.get(item.slug) ?? 0;
+    extraAt.set(item.slug, index + 1);
+    return extras.get(item.slug)?.[index];
+  });
   await prisma.$transaction(async (tx) => {
+    await tx.question.updateMany({
+      where: { id: { in: [...RETIRED_QUESTION_IDS] } },
+      data: { status: 'archived', phase: 'qualifying' },
+    });
     const ids = source.map((item) => `q-icmab-${item.slug}-${String(item.n).padStart(2, '0')}`);
     const linked = await tx.sessionQuestion.count({ where: { questionId: { in: ids } } });
     const answered = await tx.playerAnswer.count({ where: { questionId: { in: ids } } });
     const snapshotted = await tx.finalQuestion.count({ where: { originalQuestionId: { in: ids } } });
     if (linked > 0 || answered > 0 || snapshotted > 0) {
-      for (const item of source) {
+      for (const [index, item] of source.entries()) {
         const id = `q-icmab-${item.slug}-${String(item.n).padStart(2, '0')}`;
-        const extra = extras.get(item.slug)?.[item.n - 1];
+        const extra = orderedExtras[index];
         if (!extra) throw new Error(`No encuentro el departamento ${item.slug} ${item.n}`);
         for (const copy of copies(item, extra)) {
           await tx.questionTranslation.update({
@@ -203,10 +220,10 @@ async function main() {
     }
     await tx.finalSelection.deleteMany({ where: { eventId: EVENT_ID } });
     await tx.question.deleteMany({ where: { id: { in: ids } } });
-    for (const item of source) {
+    for (const [index, item] of source.entries()) {
       const category = categoryBySlug.get(item.slug);
       const group = QUALIFYING_GROUPS.find((entry) => entry.slug === item.slug);
-      const extra = extras.get(item.slug)?.[item.n - 1];
+      const extra = orderedExtras[index];
       if (!category || !group || !extra) throw new Error(`No encuentro el departamento ${item.slug} ${item.n}`);
       await tx.question.create({
         data: {
