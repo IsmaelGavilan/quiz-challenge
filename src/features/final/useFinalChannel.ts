@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { io, type Socket } from 'socket.io-client';
 import { countdownMark, type FinalSnapshot } from '../../../shared/final';
 import type { RankingConnection } from '../ranking/useLiveRanking';
@@ -16,6 +16,14 @@ export function useFinalChannel(presence = false) {
   const instance = useRef('');
   const offset = useRef(0);
 
+  const apply = useCallback((next: FinalSnapshot) => {
+    if (!accept(instance.current, version.current, next)) return;
+    instance.current = next.instanceId;
+    version.current = next.version;
+    offset.current = Date.parse(next.serverNow) - Date.now();
+    setSnapshot(next);
+  }, []);
+
   useEffect(() => {
     let disposed = false;
     const socket: Socket = io({
@@ -26,14 +34,6 @@ export function useFinalChannel(presence = false) {
       reconnectionDelayMax: 3000,
       withCredentials: true,
     });
-
-    function apply(next: FinalSnapshot) {
-      if (!accept(instance.current, version.current, next)) return;
-      instance.current = next.instanceId;
-      version.current = next.version;
-      offset.current = Date.parse(next.serverNow) - Date.now();
-      setSnapshot(next);
-    }
 
     async function pullAndJoin() {
       const response = await fetch('/api/v1/final/live', { credentials: 'include', headers: { 'X-Quiz-Client': 'web' } });
@@ -54,6 +54,9 @@ export function useFinalChannel(presence = false) {
     socket.on('final:state', (body: FinalSnapshot) => {
       if (!disposed) apply(body);
     });
+    socket.on('final:question', (body: FinalSnapshot) => {
+      if (!disposed) apply(body);
+    });
 
     void pullAndJoin();
     const clock = window.setInterval(() => setNow(Date.now()), 200);
@@ -62,7 +65,32 @@ export function useFinalChannel(presence = false) {
       window.clearInterval(clock);
       socket.close();
     };
-  }, [presence]);
+  }, [presence, apply]);
+
+  useEffect(() => {
+    if (snapshot?.status !== 'COUNTDOWN' || !snapshot.countdownEndsAt) return;
+    let cancelled = false;
+    let interval = 0;
+    const pull = () => {
+      void fetch('/api/v1/final/live', { credentials: 'include', headers: { 'X-Quiz-Client': 'web' } })
+        .then((response) => (response.ok ? (response.json() as Promise<FinalSnapshot>) : null))
+        .then((body) => {
+          if (!cancelled && body) apply(body);
+        })
+        .catch(() => undefined);
+    };
+    const endsAt = Date.parse(snapshot.countdownEndsAt);
+    const delay = Math.max(0, endsAt - (Date.now() + offset.current));
+    const timeout = window.setTimeout(() => {
+      pull();
+      interval = window.setInterval(pull, 400);
+    }, delay);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timeout);
+      window.clearInterval(interval);
+    };
+  }, [snapshot?.status, snapshot?.countdownEndsAt, apply]);
 
   const serverNow = now + offset.current;
   const countdown = snapshot?.status === 'COUNTDOWN' && snapshot.countdownStartsAt
