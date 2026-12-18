@@ -9,12 +9,13 @@ import { prisma } from '../plugins/prisma.js';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const dataDir = resolve(root, 'server/prisma/data');
 const EVENT_ID = 'event-demo-2026';
+const FINAL_IN_PROGRESS = new Set(['COUNTDOWN', 'QUESTION_ACTIVE', 'QUESTION_CLOSED', 'BETWEEN_QUESTIONS']);
 
 const FINAL_QUESTION_IDS = [
   'q-icmab-administracion-direccion-08',
   'q-icmab-administracion-direccion-28',
   'q-icmab-unidades-estrategicas-07',
-  'q-icmab-unidades-estrategicas-23',
+  'q-icmab-unidades-estrategicas-12',
   'q-icmab-servicios-generales-03',
   'q-icmab-servicios-generales-14',
   'q-icmab-investigacion-03',
@@ -140,6 +141,59 @@ async function main() {
           });
         }
       }
+      const round = await tx.finalRound.findUnique({
+        where: { eventId: EVENT_ID },
+        include: { questions: { select: { id: true } } },
+      });
+      const inProgress = round != null && FINAL_IN_PROGRESS.has(round.status);
+      if (inProgress) {
+        console.log('La final ya está en juego. Actualizo los textos y dejo la pregunta que ya está congelada.');
+      } else {
+        for (const item of source) {
+          const id = `q-icmab-${item.slug}-${String(item.n).padStart(2, '0')}`;
+          await tx.question.update({
+            where: { id },
+            data: {
+              correctOptionId: item.correct,
+              phase: FINAL_QUESTION_IDS.includes(id) ? 'final' : 'qualifying',
+            },
+          });
+        }
+        await tx.finalSelection.deleteMany({ where: { eventId: EVENT_ID } });
+        await tx.finalSelection.createMany({
+          data: FINAL_QUESTION_IDS.map((questionId, position) => ({ eventId: EVENT_ID, questionId, position })),
+        });
+        if (round && round.questions.length > 0) {
+          await tx.finalQuestion.deleteMany({ where: { finalRoundId: round.id } });
+          const frozen = await tx.question.findMany({
+            where: { id: { in: [...FINAL_QUESTION_IDS] } },
+            include: { translations: true },
+          });
+          const byId = new Map(frozen.map((question) => [question.id, question]));
+          for (const [position, questionId] of FINAL_QUESTION_IDS.entries()) {
+            const question = byId.get(questionId);
+            if (!question) throw new Error(`No está la pregunta de la final ${questionId}`);
+            await tx.finalQuestion.create({
+              data: {
+                finalRoundId: round.id,
+                originalQuestionId: question.id,
+                position,
+                correctOptionId: question.correctOptionId,
+                category: question.category,
+                translations: {
+                  create: question.translations.map((item) => ({
+                    language: item.language,
+                    text: item.text,
+                    optionA: item.optionA,
+                    optionB: item.optionB,
+                    optionC: item.optionC,
+                  })),
+                },
+              },
+            });
+          }
+        }
+      }
       refreshed = true;
       return;
     }
@@ -179,7 +233,7 @@ async function main() {
     });
   }, { timeout: 120_000 });
   if (refreshed) {
-    console.log('Las partidas se quedan. He actualizado las traducciones.');
+    console.log('Las partidas se quedan. He actualizado las preguntas y la selección de la final.');
     return;
   }
   console.log(`Final preparada con ${FINAL_QUESTION_IDS.length} preguntas.`);
