@@ -320,6 +320,12 @@ export const ca = {
   'admin.participants.deleteNote': 'Pots esborrar qui ja ha participat, també si està confirmat com a finalista. S’eliminen la partida, les respostes i el lloc. L’àlies es pot tornar a registrar.',
   'admin.participants.deleteConfirm': 'Vols esborrar {nickname}? La partida i el lloc desapareixen. No es pot desfer.',
   'admin.participants.deleted': 'Participant esborrat.',
+  'admin.participants.reissue': 'Donar un codi nou',
+  'admin.participants.reissueNote':
+    'Si arriba sense el codi i sense el mòbil de sempre, dona-n’hi un de nou. La partida i el lloc de finalista es queden. El codi anterior deixa de valer i aquest es mostra una sola vegada.',
+  'admin.participants.reissueConfirm':
+    'Vols donar un codi nou a {nickname}? L’anterior deixa de funcionar. La partida i el lloc es queden.',
+  'admin.participants.reissueHow': 'Al seu mòbil: quizmab.com, Recuperar partida, i enganxar aquest codi.',
   'admin.participants.finalistLocked': 'Està confirmat com a finalista. La llista ja no es pot canviar.',
   'admin.participants.answers': 'Respostes registrades',
   'admin.events.title': 'Esdeveniment',

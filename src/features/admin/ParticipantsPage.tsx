@@ -172,6 +172,8 @@ export function ParticipantDetailPage() {
   const [departmentId, setDepartmentId] = useState('');
   const [notice, setNotice] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [issuedCode, setIssuedCode] = useState<string | null>(null);
+  const [copyState, setCopyState] = useState<'idle' | 'copied' | 'error'>('idle');
 
   useEffect(() => {
     if (!participantId) return;
@@ -196,6 +198,33 @@ export function ParticipantDetailPage() {
       setNotice(t('admin.saved'));
     } catch (caught) {
       setError(caught instanceof ApiError && caught.code === 'NICKNAME_TAKEN' ? t('admin.participants.nicknameTaken') : t('admin.error'));
+    }
+  }
+
+  async function reissue() {
+    if (!participantId || !row) return;
+    if (!window.confirm(t('admin.participants.reissueConfirm', { nickname: row.nickname }))) return;
+    setError(null);
+    setNotice(null);
+    try {
+      const issued = await api<{ recoveryCode: string }>(`/api/v1/admin/participants/${participantId}/recovery-code`, {
+        method: 'POST',
+        body: {},
+      });
+      setIssuedCode(issued.recoveryCode);
+      setCopyState('idle');
+    } catch {
+      setError(t('admin.error'));
+    }
+  }
+
+  async function copyIssued() {
+    if (!issuedCode) return;
+    try {
+      await navigator.clipboard.writeText(issuedCode);
+      setCopyState('copied');
+    } catch {
+      setCopyState('error');
     }
   }
 
@@ -237,8 +266,22 @@ export function ParticipantDetailPage() {
           {error ? <p role="alert" className="text-rose-200 md:col-span-2">{error}</p> : null}
           <div className="flex flex-wrap gap-3 md:col-span-2">
             <Button type="submit" className="md:w-fit">{t('admin.participants.saveCorrection')}</Button>
+            <Button type="button" variant="secondary" data-testid="reissue-code" onClick={() => void reissue()}>{t('admin.participants.reissue')}</Button>
             <Button type="button" variant="danger" onClick={() => void remove()}>{t('admin.participants.delete')}</Button>
           </div>
+          <p className="text-sm text-slate-300 md:col-span-2">{t('admin.participants.reissueNote')}</p>
+          {issuedCode ? (
+            <div className="grid gap-3 md:col-span-2">
+              <p data-testid="issued-code" className="rounded-2xl border border-white/15 bg-black/25 px-4 py-5 text-center text-2xl font-extrabold tracking-[0.14em] break-all text-white select-all">
+                {issuedCode}
+              </p>
+              <p className="text-sm text-slate-300">{t('admin.participants.reissueHow')}</p>
+              <Button type="button" variant="secondary" className="md:w-fit" onClick={() => void copyIssued()}>
+                {copyState === 'copied' ? t('code.copied') : t('code.copy')}
+              </Button>
+              {copyState === 'error' ? <p role="alert" className="text-sm text-rose-200">{t('code.copyError')}</p> : null}
+            </div>
+          ) : null}
         </form>
       ) : null}
       <h2 className="text-xl font-bold">{t('admin.participants.answers')}</h2>

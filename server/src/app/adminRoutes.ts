@@ -9,6 +9,7 @@ import { archiveQuestion, createQuestion, duplicateQuestion, getQuestion, listQu
 import {
   correctParticipant,
   deleteParticipant,
+  reissueRecoveryCode,
   createCategory,
   createDepartment,
   currentEventId,
@@ -273,6 +274,18 @@ export async function registerAdminRoutes(app: FastifyInstance): Promise<void> {
       id: params.id,
       nickname: body.nickname,
       departmentId: body.departmentId,
+      actorId: actor.id,
+      ip: clientIp(request),
+    });
+  });
+
+  app.post('/api/v1/admin/participants/:id/recovery-code', async (request) => {
+    const actor = await requireAdmin(request);
+    assertPermission(actor, 'participants.reissueCode');
+    const params = parse(z.object({ id: z.string().min(1) }), request.params);
+    return reissueRecoveryCode({
+      eventId: await currentEventId(),
+      id: params.id,
       actorId: actor.id,
       ip: clientIp(request),
     });

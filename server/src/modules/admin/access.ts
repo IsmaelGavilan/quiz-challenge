@@ -14,6 +14,7 @@ const PERMISSIONS = {
   'participants.read': ['SUPER_ADMIN', 'ADMIN'],
   'participants.correct': ['SUPER_ADMIN'],
   'participants.delete': ['SUPER_ADMIN'],
+  'participants.reissueCode': ['SUPER_ADMIN'],
   'events.read': ['SUPER_ADMIN', 'ADMIN'],
   'events.configure': ['SUPER_ADMIN'],
   'events.transition': ['SUPER_ADMIN'],

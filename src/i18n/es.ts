@@ -318,6 +318,12 @@ export const es = {
   'admin.participants.deleteNote': 'Puedes borrar a quien ya ha participado, también si está confirmado como finalista. Se eliminan su partida, sus respuestas y su puesto. El apodo puede volver a registrarse.',
   'admin.participants.deleteConfirm': '¿Borrar a {nickname}? Su partida y su puesto desaparecen. No se puede deshacer.',
   'admin.participants.deleted': 'Participante borrado.',
+  'admin.participants.reissue': 'Dar un código nuevo',
+  'admin.participants.reissueNote':
+    'Si llega sin el código y sin el móvil de siempre, dale uno nuevo. Su partida y su puesto de finalista se quedan. El código anterior deja de valer y este se enseña una sola vez.',
+  'admin.participants.reissueConfirm':
+    '¿Dar un código nuevo a {nickname}? El anterior deja de funcionar. La partida y el puesto se quedan.',
+  'admin.participants.reissueHow': 'En su móvil: quizmab.com, Recuperar partida, y pegar este código.',
   'admin.participants.finalistLocked': 'Está confirmado como finalista. La lista ya no se puede cambiar.',
   'admin.participants.answers': 'Respuestas registradas',
   'admin.events.title': 'Evento',

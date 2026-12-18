@@ -320,6 +320,12 @@ export const en = {
   'admin.participants.deleteNote': 'You can delete someone who has already taken part, including a confirmed finalist. Their game, answers and place are removed. The nickname can register again.',
   'admin.participants.deleteConfirm': 'Delete {nickname}? Their game and place disappear. This cannot be undone.',
   'admin.participants.deleted': 'Participant deleted.',
+  'admin.participants.reissue': 'Issue a new code',
+  'admin.participants.reissueNote':
+    'If they arrive without the code and without their usual phone, give them a new one. Their game and finalist place stay. The previous code stops working and this one is shown only once.',
+  'admin.participants.reissueConfirm':
+    'Issue a new code for {nickname}? The previous one stops working. Their game and place stay.',
+  'admin.participants.reissueHow': 'On their phone: quizmab.com, Recover game, and paste this code.',
   'admin.participants.finalistLocked': 'This person is a confirmed finalist. The list can no longer be changed.',
   'admin.participants.answers': 'Recorded answers',
   'admin.events.title': 'Event',

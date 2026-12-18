@@ -639,3 +639,64 @@ test('borrar participante libera el apodo y no borra a un finalista confirmado',
   const roundAfter = await prisma.finalRound.findUniqueOrThrow({ where: { eventId: 'event-demo-2026' } });
   expect(roundAfter.status).toBe('NOT_READY');
 });
+
+test('un código nuevo deja entrar al mismo participante y anula el anterior', async () => {
+  const registered = await app.inject({
+    method: 'POST',
+    url: '/api/v1/participants/register',
+    headers: headers(undefined, 'qc_session'),
+    payload: { email: 'sincodigo@icmab.es', departmentId: 'investigacion', language: 'es' },
+  });
+  expect(registered.statusCode).toBe(201);
+  const original = registered.json() as { recoveryCode: string; participant: { nickname: string } };
+  const player = await prisma.participant.findFirstOrThrow({ where: { emailNormalized: 'sincodigo@icmab.es' } });
+  const cookie = await superCookie();
+  const issued = await app.inject({
+    method: 'POST',
+    url: `/api/v1/admin/participants/${player.id}/recovery-code`,
+    headers: headers(cookie),
+    payload: {},
+  });
+  expect(issued.statusCode).toBe(200);
+  const recoveryCode = issued.json().recoveryCode as string;
+  expect(recoveryCode).toMatch(/^QZ-[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{4}(?:-[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{4}){2}$/);
+  expect(recoveryCode).not.toBe(original.recoveryCode);
+  expect(JSON.stringify(issued.json())).not.toContain('recoveryCodeHash');
+
+  const oldCode = await app.inject({
+    method: 'POST',
+    url: '/api/v1/sessions/recover',
+    headers: headers(),
+    payload: { code: original.recoveryCode },
+  });
+  expect(oldCode.statusCode).toBe(401);
+
+  const recovered = await app.inject({
+    method: 'POST',
+    url: '/api/v1/sessions/recover',
+    headers: headers(),
+    payload: { code: recoveryCode },
+  });
+  expect(recovered.statusCode).toBe(200);
+  expect(recovered.json().participant.nickname).toBe(original.participant.nickname);
+  expect(await prisma.participant.findUnique({ where: { id: player.id } })).not.toBeNull();
+
+  await prisma.adminUser.create({
+    data: {
+      username: 'plain-admin',
+      usernameNormalized: 'plain-admin',
+      passwordHash: await hashPassword(PASSWORD),
+      role: 'ADMIN',
+      isActive: true,
+    },
+  });
+  const plain = await login('plain-admin');
+  expect(plain.statusCode).toBe(200);
+  const denied = await app.inject({
+    method: 'POST',
+    url: `/api/v1/admin/participants/${player.id}/recovery-code`,
+    headers: headers(cookieFrom(plain, 'qc_admin')),
+    payload: {},
+  });
+  expect(denied.statusCode).toBe(403);
+});

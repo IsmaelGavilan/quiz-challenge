@@ -1,7 +1,9 @@
 import type { Prisma } from '@prisma/client';
 import { FINAL_QUESTION_COUNT, FINALIST_COUNT } from '../../../../shared/final.js';
+import { env } from '../../config/env.js';
 import { prisma } from '../../plugins/prisma.js';
 import { AppError, isUniqueViolation } from '../../utils/errors.js';
+import { generateRecoveryCode, hashRecoveryCode } from '../../utils/recoveryCode.js';
 import { nicknameKey, normalizeNickname, validateNicknameShape } from '../../utils/nickname.js';
 import { writeAudit } from './audit.js';
 import { getCurrentEvent } from '../events/eventService.js';
@@ -305,6 +307,38 @@ export async function correctParticipant(input: {
     if (isUniqueViolation(error)) throw new AppError(409, 'NICKNAME_TAKEN', 'Ese apodo ya está usado.');
     throw error;
   }
+}
+
+export async function reissueRecoveryCode(input: { eventId: string; id: string; actorId: string; ip: string }) {
+  const current = await prisma.participant.findFirst({
+    where: { id: input.id, eventId: input.eventId },
+    select: { id: true, nickname: true },
+  });
+  if (!current) throw new AppError(404, 'NOT_FOUND', 'No existe ese participante.');
+  for (let attempt = 0; attempt < 5; attempt += 1) {
+    const recoveryCode = generateRecoveryCode();
+    try {
+      await prisma.$transaction(async (tx) => {
+        await tx.participant.update({
+          where: { id: current.id },
+          data: { recoveryCodeHash: hashRecoveryCode(recoveryCode, env.RECOVERY_CODE_PEPPER) },
+        });
+        await writeAudit(tx, {
+          adminUserId: input.actorId,
+          eventId: input.eventId,
+          action: 'RECOVERY_CODE_REISSUED',
+          entityType: 'Participant',
+          entityId: current.id,
+          ip: input.ip,
+          metadata: { nickname: current.nickname },
+        });
+      });
+      return { recoveryCode };
+    } catch (error) {
+      if (!isUniqueViolation(error)) throw error;
+    }
+  }
+  throw new AppError(500, 'INTERNAL', 'No se pudo crear el código.');
 }
 
 export async function deleteParticipant(input: { eventId: string; id: string; actorId: string; ip: string }) {
